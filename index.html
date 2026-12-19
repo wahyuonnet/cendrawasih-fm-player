@@ -54,4 +54,145 @@
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color
+      color: var(--accent);
+      background: rgba(232, 30, 77, 0.12);
+      border: 1px solid rgba(232, 30, 77, 0.3);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      background-color: var(--accent);
+      border-radius: 50%;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .freq {
+      color: var(--accent);
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+
+    .player-box {
+      background: #101218;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 22px;
+      min-height: 90px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .cstrEmbed {
+      width: 100%;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      text-align: left;
+      margin-bottom: 20px;
+    }
+
+    .info-item {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .info-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .info-value {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .footer {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .footer strong {
+      color: #d1d5db;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="badge">
+      <span class="dot"></span>
+      ON-AIR STREAMING
+    </div>
+
+    <h1>Cendrawasih <span class="freq">FM 92.0</span></h1>
+    <p class="subtitle">Siaran Langsung dari Dampit, Kabupaten Malang.<br />Musik, Informasi, dan Hiburan Setiap Hari.</p>
+
+    <div class="player-box">
+      <div
+        data-type="newStreamPlayer"
+        data-publicToken="48d0f881-1d39-4ce2-b9dd-adcd5a3679dd"
+        data-theme="dark"
+        data-color="e81e4d"
+        data-channelId="a3607dea-c132-4ab3-8130-00ddfbc37615"
+        data-rendered="false"
+        class="cstrEmbed"
+      >
+        <a href="https://www.caster.fm">Shoutcast Hosting</a>
+        <a href="https://www.caster.fm">Stream Hosting</a>
+        <a href="https://www.caster.fm">Radio Server Hosting</a>
+      </div>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-item">
+        <div class="info-label">Frekuensi Lokal</div>
+        <div class="info-value">92.0 MHz FM</div>
+      </div>
+      <div class="info-item">
+        <div class="info-label">Jam Siaran</div>
+        <div class="info-value">Mulai 06:00 WIB</div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <strong>Studio:</strong> Jl. Semeru Selatan, Dampit, Kab. Malang<br />
+      &copy; 2026 Cendrawasih FM 92.0
+    </div>
+  </main>
+
+  <script src="https://cdn.cloud.caster.fm/widgets/embed.js"></script>
+</body>
+</html>
