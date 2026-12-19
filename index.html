@@ -11,6 +11,7 @@
     :root {
       --bg: #0f1115;
       --card: #171a21;
+      --surface: #101218;
       --border: #262b36;
       --text: #f3f4f6;
       --muted: #9ca3af;
@@ -43,7 +44,7 @@
       background-color: var(--card);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 28px 24px;
+      padding: 26px 22px;
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
       text-align: center;
     }
@@ -52,7 +53,7 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -61,7 +62,7 @@
       border: 1px solid rgba(232, 30, 77, 0.3);
       padding: 6px 14px;
       border-radius: 999px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
     .dot {
@@ -78,7 +79,7 @@
     }
 
     h1 {
-      font-size: 26px;
+      font-size: 25px;
       font-weight: 800;
       letter-spacing: -0.02em;
       margin-bottom: 6px;
@@ -89,14 +90,14 @@
     }
 
     .subtitle {
-      font-size: 14px;
+      font-size: 13px;
       color: var(--muted);
       line-height: 1.5;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
     }
 
     .player-box {
-      background: #101218;
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 12px;
@@ -113,23 +114,23 @@
     }
 
     .play-hint {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--muted);
-      margin-bottom: 20px;
+      margin-bottom: 16px;
     }
 
     .wa-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 9px;
       width: 100%;
-      padding: 13px 18px;
+      padding: 12px 16px;
       margin-bottom: 20px;
       background-color: var(--wa);
       color: #0b141a;
       font-weight: 700;
-      font-size: 14px;
+      font-size: 13.5px;
       text-decoration: none;
       border-radius: 12px;
       transition: background-color 0.2s ease, transform 0.1s ease;
@@ -144,45 +145,191 @@
     }
 
     .wa-btn svg {
-      width: 20px;
-      height: 20px;
+      width: 18px;
+      height: 18px;
       fill: currentColor;
       flex-shrink: 0;
     }
 
-    .info-grid {
+    /* Tabs */
+    .tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      text-align: left;
-      margin-bottom: 20px;
-    }
-
-    .info-item {
-      background: rgba(255, 255, 255, 0.03);
+      gap: 6px;
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px 14px;
+      padding: 5px;
+      margin-bottom: 16px;
     }
 
-    .info-label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
+    .tab-btn {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
       color: var(--muted);
-      margin-bottom: 4px;
+      background: transparent;
+      border: none;
+      padding: 9px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
     }
 
-    .info-value {
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .tab-panel {
+      display: none;
+      text-align: left;
+      margin-bottom: 18px;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Program Schedule */
+    .schedule-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .schedule-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
       font-size: 13px;
+    }
+
+    .schedule-item.now {
+      border-color: var(--accent);
+      background: rgba(232, 30, 77, 0.1);
+    }
+
+    .sch-time {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .schedule-item.now .sch-time {
+      color: var(--accent);
+    }
+
+    .sch-name {
       font-weight: 600;
+      color: var(--text);
+      text-align: right;
+    }
+
+    .now-tag {
+      display: inline-block;
+      font-size: 9.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: var(--accent);
+      color: #fff;
+      padding: 2px 6px;
+      border-radius: 999px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    /* Promo Cendrawasih Group */
+    .promo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .promo-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 4px;
       color: var(--text);
     }
 
+    .promo-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .service-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .service-box strong {
+      display: block;
+      font-size: 12.5px;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .service-box span {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .promo-cta {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 11px 14px;
+      background: rgba(232, 30, 77, 0.14);
+      border: 1px solid rgba(232, 30, 77, 0.45);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 10px;
+      transition: background 0.2s ease;
+    }
+
+    .promo-cta:hover {
+      background: var(--accent);
+    }
+
+    .promo-addr {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 12px;
+      line-height: 1.5;
+      text-align: center;
+    }
+
     .footer {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--muted);
       line-height: 1.6;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
     }
 
     .footer strong {
@@ -220,7 +367,7 @@
 
     <a
       class="wa-btn"
-      href="https://wa.me/628990650024?text=Halo%20Cendrawasih%20FM%2092.0%2C%20saya%20mau%20request%20lagu%3A%0AJudul%20%2F%20Penyanyi%3A%20%0ASalam%20untuk%3A%20"
+      href="https://wa.me/6281234567890?text=Halo%20Cendrawasih%20FM%2092.0%2C%20saya%20mau%20request%20lagu%3A%0AJudul%20%2F%20Penyanyi%3A%20%0ASalam%20untuk%3A%20"
       target="_blank"
       rel="noopener noreferrer"
     >
@@ -230,25 +377,150 @@
       Request Lagu via WhatsApp
     </a>
 
-    <div class="info-grid">
-      <div class="info-item">
-        <div class="info-label">Frekuensi Lokal</div>
-        <div class="info-value">92.0 MHz FM</div>
-      </div>
-      <div class="info-item">
-        <div class="info-label">Jam Siaran</div>
-        <div class="info-value">Mulai 06:00 WIB</div>
-      </div>
+    <!-- Navigasi Tab -->
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" type="button" data-tab="jadwal" role="tab" aria-selected="true">
+        Program Acara
+      </button>
+      <button class="tab-btn" type="button" data-tab="promo" role="tab" aria-selected="false">
+        Cendrawasih Group
+      </button>
     </div>
 
+    <!-- Tab 1: Program Acara -->
+    <section id="tab-jadwal" class="tab-panel active" role="tabpanel">
+      <div class="schedule-list" id="scheduleList">
+        <div class="schedule-item" data-start="6" data-end="8">
+          <span class="sch-time">06.00 – 08.00</span>
+          <span class="sch-name">Dangdut Koplo</span>
+        </div>
+        <div class="schedule-item" data-start="8" data-end="11">
+          <span class="sch-time">08.00 – 11.00</span>
+          <span class="sch-name">Danosta (Dangdut Nostalgia)</span>
+        </div>
+        <div class="schedule-item" data-start="11" data-end="13">
+          <span class="sch-time">11.00 – 13.00</span>
+          <span class="sch-name">Tembang Kenangan</span>
+        </div>
+        <div class="schedule-item" data-start="13" data-end="15">
+          <span class="sch-time">13.00 – 15.00</span>
+          <span class="sch-name">Jawa Trending</span>
+        </div>
+        <div class="schedule-item" data-start="15" data-end="16">
+          <span class="sch-time">15.00 – 16.00</span>
+          <span class="sch-name">Gending Jawa</span>
+        </div>
+        <div class="schedule-item" data-start="16" data-end="17">
+          <span class="sch-time">16.00 – 17.00</span>
+          <span class="sch-name">Pop Indo Trending</span>
+        </div>
+        <div class="schedule-item" data-start="17" data-end="18">
+          <span class="sch-time">17.00 – 18.00</span>
+          <span class="sch-name">Tembang Religi</span>
+        </div>
+        <div class="schedule-item" data-start="18" data-end="20">
+          <span class="sch-time">18.00 – 20.00</span>
+          <span class="sch-name">Musik Request</span>
+        </div>
+        <div class="schedule-item" data-start="20" data-end="22">
+          <span class="sch-time">20.00 – 22.00</span>
+          <span class="sch-name">Pengantar Istirahat</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 2: Promosi Cendrawasih Group -->
+    <section id="tab-promo" class="tab-panel" role="tabpanel">
+      <div class="promo-card">
+        <div class="promo-title">Cendrawasih Digital Printing</div>
+        <p class="promo-sub">Solusi cetak lengkap, cepat, dan berkualitas untuk kebutuhan bisnis, acara, dan promosi Anda di wilayah Malang Selatan.</p>
+
+        <div class="service-grid">
+          <div class="service-box">
+            <strong>Outdoor & Banner</strong>
+            <span>Spanduk, baliho, backdrop, dan neon box.</span>
+          </div>
+          <div class="service-box">
+            <strong>Indoor & Stiker</strong>
+            <span>Brosur, kartu nama, undangan, label A3+, dan X-Banner.</span>
+          </div>
+          <div class="service-box">
+            <strong>Creative / UV Flatbed</strong>
+            <span>Akrilik, ID card PVC, mug, pin, dan merchandise.</span>
+          </div>
+          <div class="service-box">
+            <strong>Textile & Apparel</strong>
+            <span>Sablon DTF, sublimasi jersey, dan cetak bendera.</span>
+          </div>
+        </div>
+
+        <a
+          class="promo-cta"
+          href="https://wa.me/6281234567890?text=Halo%20Cendrawasih%20Digital%20Printing%2C%20saya%20mau%20tanya%20harga%20dan%20pemesanan%20cetak."
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Konsultasi & Pesan via WhatsApp
+        </a>
+
+        <p class="promo-addr">
+          <strong>Alamat:</strong> Jl. Semeru Selatan No. 3, Juwok, Dampit, Kab. Malang<br />
+          Buka Senin – Sabtu (3 Shift Produksi)
+        </p>
+      </div>
+    </section>
+
     <div class="footer">
-      <strong>Studio:</strong> Jl. Semeru Selatan, Dampit, Kab. Malang<br />
-      &copy; 2026 Cendrawasih FM 92.0
+      <strong>Studio:</strong> Jl. Semeru Selatan, Dampit, Kab. Malang • <strong>92.0 MHz FM</strong><br />
+      &copy; 2026 Cendrawasih Group
     </div>
   </main>
 
   <script src="https://cdn.cloud.caster.fm/widgets/embed.js"></script>
   <script>
+    // Navigasi Tab
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        tabBtns.forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        tabPanels.forEach(p => p.classList.remove('active'));
+
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        document.getElementById('tab-' + target).classList.add('active');
+      });
+    });
+
+    // Penanda otomatis acara yang sedang berlangsung
+    function highlightCurrentProgram() {
+      const hour = new Date().getHours();
+      document.querySelectorAll('.schedule-item').forEach(item => {
+        const start = Number(item.dataset.start);
+        const end = Number(item.dataset.end);
+        const nameEl = item.querySelector('.sch-name');
+        const oldTag = nameEl.querySelector('.now-tag');
+        if (oldTag) oldTag.remove();
+
+        if (hour >= start && hour < end) {
+          item.classList.add('now');
+          const tag = document.createElement('span');
+          tag.className = 'now-tag';
+          tag.textContent = 'LIVE';
+          nameEl.appendChild(tag);
+        } else {
+          item.classList.remove('now');
+        }
+      });
+    }
+    highlightCurrentProgram();
+    setInterval(highlightCurrentProgram, 60000);
+
     // Mencoba memicu klik tombol Play otomatis jika diizinkan browser
     window.addEventListener('load', () => {
       let attempts = 0;
