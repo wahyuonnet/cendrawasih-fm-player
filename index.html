@@ -41,7 +41,6 @@
       padding: 20px 16px;
     }
 
-    /* Header */
     header {
       display: flex;
       align-items: center;
@@ -75,16 +74,8 @@
       flex-shrink: 0;
     }
 
-    .brand h1 {
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .brand p {
-      font-size: 13px;
-      color: var(--muted);
-    }
+    .brand h1 { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+    .brand p { font-size: 13px; color: var(--muted); }
 
     .live-pill {
       display: inline-flex;
@@ -113,13 +104,21 @@
       50% { opacity: 0.4; transform: scale(0.85); }
     }
 
-    /* Player Card */
     .player-card {
       background: linear-gradient(145deg, #1e293b 0%, #172033 100%);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 22px;
       margin-bottom: 18px;
+    }
+
+    .now-air-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
     }
 
     .now-air-label {
@@ -131,49 +130,15 @@
       margin-bottom: 4px;
     }
 
-    .now-air-title {
-      font-size: 22px;
-      font-weight: 800;
-      margin-bottom: 2px;
-    }
-
-    .now-air-time {
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 18px;
-    }
-
-    .controls {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .btn-play {
-      background: var(--accent);
-      color: #0f172a;
-      border: none;
-      border-radius: 12px;
-      padding: 12px 24px;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: transform 0.12s ease, opacity 0.15s ease;
-    }
-
-    .btn-play:hover { opacity: 0.92; }
-    .btn-play:active { transform: scale(0.98); }
+    .now-air-title { font-size: 22px; font-weight: 800; }
+    .now-air-time { font-size: 13px; color: var(--muted); }
 
     .btn-wa {
       background: #16a34a;
       color: #fff;
       text-decoration: none;
       border-radius: 12px;
-      padding: 12px 18px;
+      padding: 11px 18px;
       font-size: 14px;
       font-weight: 600;
       display: inline-flex;
@@ -184,28 +149,14 @@
 
     .btn-wa:hover { opacity: 0.9; }
 
-    .volume-wrap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-left: auto;
-      color: var(--muted);
-      font-size: 13px;
+    .embed-box {
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0f172a;
+      padding: 6px;
+      border: 1px solid var(--border);
     }
 
-    input[type="range"] {
-      accent-color: var(--accent);
-      width: 110px;
-      cursor: pointer;
-    }
-
-    .status-text {
-      margin-top: 12px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    /* Tabs */
     .tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -239,11 +190,8 @@
       padding: 18px;
     }
 
-    .panel.active {
-      display: block;
-    }
+    .panel.active { display: block; }
 
-    /* Schedule Grid */
     .schedule-header {
       display: flex;
       justify-content: space-between;
@@ -253,16 +201,8 @@
       flex-wrap: wrap;
     }
 
-    .schedule-header h2 {
-      font-size: 16px;
-      font-weight: 700;
-    }
-
-    .clock {
-      font-size: 13px;
-      color: var(--accent);
-      font-weight: 600;
-    }
+    .schedule-header h2 { font-size: 16px; font-weight: 700; }
+    .clock { font-size: 13px; color: var(--accent); font-weight: 600; }
 
     .schedule-list {
       display: grid;
@@ -279,11 +219,6 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      transition: background 0.15s ease;
-    }
-
-    .slot:hover {
-      background: var(--card-hover);
     }
 
     .slot.active {
@@ -291,18 +226,8 @@
       background: var(--accent-soft);
     }
 
-    .slot-time {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--accent);
-      margin-bottom: 2px;
-    }
-
-    .slot-name {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text);
-    }
+    .slot-time { font-size: 12px; font-weight: 700; color: var(--accent); margin-bottom: 2px; }
+    .slot-name { font-size: 14px; font-weight: 700; color: var(--text); }
 
     .slot-badge {
       font-size: 10px;
@@ -316,7 +241,6 @@
       flex-shrink: 0;
     }
 
-    /* Cbox */
     .cbox-wrap iframe {
       width: 100%;
       height: 450px;
@@ -330,17 +254,6 @@
       font-size: 12px;
       color: var(--muted);
       margin-top: 22px;
-    }
-
-    @media (max-width: 600px) {
-      .volume-wrap {
-        width: 100%;
-        margin-left: 0;
-      }
-      .btn-play, .btn-wa {
-        flex: 1;
-        justify-content: center;
-      }
     }
   </style>
 </head>
@@ -360,28 +273,32 @@
     </header>
 
     <section class="player-card">
-      <div class="now-air-label">Program Saat Ini</div>
-      <div class="now-air-title" id="currentProgramTitle">Memuat jadwal...</div>
-      <div class="now-air-time" id="currentProgramTime">--:-- – --:-- WIB</div>
-
-      <div class="controls">
-        <button class="btn-play" id="playBtn" onclick="togglePlay()">
-          <span id="playIcon">&#9654;</span>
-          <span id="playLabel">Putar Radio</span>
-        </button>
-
+      <div class="now-air-row">
+        <div>
+          <div class="now-air-label">Program Saat Ini</div>
+          <div class="now-air-title" id="currentProgramTitle">Memuat jadwal...</div>
+          <div class="now-air-time" id="currentProgramTime">--:-- – --:-- WIB</div>
+        </div>
         <a class="btn-wa" href="https://wa.me/628990650024?text=Halo%20Cendrawasih%20FM%2092.0%2C%20saya%20mau%20request%20lagu%3A%20" target="_blank" rel="noopener">
           Request via WA
         </a>
-
-        <div class="volume-wrap">
-          <span>Volume</span>
-          <input type="range" id="volumeSlider" min="0" max="1" step="0.05" value="0.9" oninput="setVolume(this.value)" />
-        </div>
       </div>
 
-      <div class="status-text" id="streamStatus">Klik "Putar Radio" untuk mendengarkan siaran langsung (96 Kbps).</div>
-      <audio id="radioAudio" preload="none" src="https://sapircast.caster.fm:13922/wwzc8"></audio>
+      <!-- Widget Player Resmi Caster.fm -->
+      <div class="embed-box">
+        <div data-type="podcastsPlayer"
+             data-publicToken="48d0f881-1d39-4ce2-b9dd-adcd5a3679dd"
+             data-theme="dark"
+             data-color="f59e0b"
+             data-channelId="a3607dea-c132-4ab3-8130-00ddfbc37615"
+             data-rendered="false"
+             class="cstrEmbed">
+          <a href="https://www.caster.fm">Shoutcast Hosting</a>
+          <a href="https://www.caster.fm">Stream Hosting</a>
+          <a href="https://www.caster.fm">Radio Server Hosting</a>
+        </div>
+        <script src="https://cdn.cloud.caster.fm/widgets/embed.js"></script>
+      </div>
     </section>
 
     <div class="tabs">
@@ -409,9 +326,6 @@
   </div>
 
   <script>
-    // Sesuaikan URL stream HTTPS Caster.fm jika berbeda di dashboard Anda
-    const STREAM_URL = 'https://sapircast.caster.fm:13922/wwzc8';
-
     const SCHEDULE = [
       { start: 4 * 60,       end: 6 * 60,       label: 'Menjemput Fajar',  range: '04:00 – 05:59' },
       { start: 6 * 60,       end: 7 * 60 + 30,  label: 'Remix',            range: '06:00 – 07:29' },
@@ -428,40 +342,6 @@
       { start: 21 * 60,      end: 24 * 60,      label: 'Pengantar Tidur',  range: '21:00 – 03:59' }
     ];
 
-    const audio = document.getElementById('radioAudio');
-    const playIcon = document.getElementById('playIcon');
-    const playLabel = document.getElementById('playLabel');
-    const streamStatus = document.getElementById('streamStatus');
-    let isPlaying = false;
-
-    audio.volume = 0.9;
-
-    function togglePlay() {
-      if (!isPlaying) {
-        streamStatus.textContent = 'Menghubungkan ke server siaran...';
-        audio.src = STREAM_URL + '?t=' + Date.now();
-        audio.play().then(() => {
-          isPlaying = true;
-          playIcon.innerHTML = '&#10074;&#10074;';
-          playLabel.textContent = 'Jeda Radio';
-          streamStatus.textContent = 'Sedang terhubung — Streaming 96 Kbps';
-        }).catch(() => {
-          streamStatus.textContent = 'Gagal memutar stream. Pastikan server aktif atau coba klik Putar lagi.';
-        });
-      } else {
-        audio.pause();
-        audio.src = '';
-        isPlaying = false;
-        playIcon.innerHTML = '&#9654;';
-        playLabel.textContent = 'Putar Radio';
-        streamStatus.textContent = 'Siaran dijeda.';
-      }
-    }
-
-    function setVolume(val) {
-      audio.volume = val;
-    }
-
     function switchTab(name, btn) {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
@@ -470,9 +350,7 @@
     }
 
     function getActiveIndex(minutes) {
-      if (minutes < 4 * 60 || minutes >= 21 * 60) {
-        return SCHEDULE.length - 1; // Pengantar Tidur
-      }
+      if (minutes < 4 * 60 || minutes >= 21 * 60) return SCHEDULE.length - 1;
       for (let i = 0; i < SCHEDULE.length - 1; i++) {
         if (minutes >= SCHEDULE[i].start && minutes < SCHEDULE[i].end) return i;
       }
@@ -481,7 +359,6 @@
 
     function updateSchedule() {
       const now = new Date();
-      // Konversi ke WIB (UTC+7)
       const wib = new Date(now.getTime() + (now.getTimezoneOffset() + 420) * 60000);
       const hh = String(wib.getHours()).padStart(2, '0');
       const mm = String(wib.getMinutes()).padStart(2, '0');
@@ -495,8 +372,7 @@
       document.getElementById('currentProgramTitle').textContent = current.label;
       document.getElementById('currentProgramTime').textContent = `${current.range} WIB`;
 
-      const listEl = document.getElementById('scheduleList');
-      listEl.innerHTML = SCHEDULE.map((item, idx) => {
+      document.getElementById('scheduleList').innerHTML = SCHEDULE.map((item, idx) => {
         const isActive = idx === activeIdx;
         return `
           <div class="slot ${isActive ? 'active' : ''}">
