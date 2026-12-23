@@ -3,74 +3,109 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cendrawasih FM 92.0 — Live Streaming</title>
+  <title>Cendrawasih FM 92.0 — Sedulur Setia Dampit</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0f1115;
-      --card: #171a21;
-      --surface: #101218;
-      --border: #262b36;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --accent: #e81e4d;
-      --wa: #25d366;
-      --wa-hover: #1ebe5b;
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-hover: #273549;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.15);
+      --live: #ef4444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     }
 
     body {
-      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      background-color: var(--bg);
+      background: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
+      line-height: 1.5;
+      padding-bottom: 40px;
     }
 
     .container {
-      width: 100%;
-      max-width: 480px;
-      background-color: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 26px 22px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
-      text-align: center;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px;
     }
 
-    .badge {
+    /* Header */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 22px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .live-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent);
-      background: rgba(232, 30, 77, 0.12);
-      border: 1px solid rgba(232, 30, 77, 0.3);
       padding: 6px 14px;
       border-radius: 999px;
-      margin-bottom: 14px;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
     }
 
     .dot {
       width: 8px;
       height: 8px;
-      background-color: var(--accent);
       border-radius: 50%;
-      animation: pulse 1.5s infinite;
+      background: var(--live);
+      animation: pulse 1.4s infinite;
     }
 
     @keyframes pulse {
@@ -78,406 +113,405 @@
       50% { opacity: 0.4; transform: scale(0.85); }
     }
 
-    h1 {
-      font-size: 25px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 6px;
-    }
-
-    .freq {
-      color: var(--accent);
-    }
-
-    .subtitle {
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.5;
+    /* Player Card */
+    .player-card {
+      background: linear-gradient(145deg, #1e293b 0%, #172033 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
       margin-bottom: 18px;
     }
 
-    .player-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 8px;
-      min-height: 90px;
+    .now-air-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .now-air-title {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 2px;
+    }
+
+    .now-air-time {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .controls {
       display: flex;
       align-items: center;
-      justify-content: center;
-      overflow: hidden;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
-    .cstrEmbed {
-      width: 100%;
-    }
-
-    .play-hint {
-      font-size: 11.5px;
-      color: var(--muted);
-      margin-bottom: 16px;
-    }
-
-    .wa-btn {
+    .btn-play {
+      background: var(--accent);
+      color: #0f172a;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 24px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 9px;
-      width: 100%;
-      padding: 12px 16px;
-      margin-bottom: 20px;
-      background-color: var(--wa);
-      color: #0b141a;
-      font-weight: 700;
-      font-size: 13.5px;
+      gap: 8px;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn-play:hover { opacity: 0.92; }
+    .btn-play:active { transform: scale(0.98); }
+
+    .btn-wa {
+      background: #16a34a;
+      color: #fff;
       text-decoration: none;
       border-radius: 12px;
-      transition: background-color 0.2s ease, transform 0.1s ease;
+      padding: 12px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: opacity 0.15s ease;
     }
 
-    .wa-btn:hover {
-      background-color: var(--wa-hover);
+    .btn-wa:hover { opacity: 0.9; }
+
+    .volume-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+      color: var(--muted);
+      font-size: 13px;
     }
 
-    .wa-btn:active {
-      transform: scale(0.98);
+    input[type="range"] {
+      accent-color: var(--accent);
+      width: 110px;
+      cursor: pointer;
     }
 
-    .wa-btn svg {
-      width: 18px;
-      height: 18px;
-      fill: currentColor;
-      flex-shrink: 0;
+    .status-text {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--muted);
     }
 
     /* Tabs */
     .tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 5px;
+      gap: 10px;
       margin-bottom: 16px;
     }
 
     .tab-btn {
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 700;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
       color: var(--muted);
-      background: transparent;
-      border: none;
-      padding: 9px 10px;
-      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.15s ease;
     }
 
     .tab-btn.active {
-      background: var(--accent);
-      color: #fff;
-    }
-
-    .tab-panel {
-      display: none;
-      text-align: left;
-      margin-bottom: 18px;
-    }
-
-    .tab-panel.active {
-      display: block;
-    }
-
-    /* Program Schedule */
-    .schedule-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .schedule-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 13px;
-    }
-
-    .schedule-item.now {
+      background: var(--accent-soft);
       border-color: var(--accent);
-      background: rgba(232, 30, 77, 0.1);
-    }
-
-    .sch-time {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
-      white-space: nowrap;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .schedule-item.now .sch-time {
       color: var(--accent);
     }
 
-    .sch-name {
-      font-weight: 600;
-      color: var(--text);
-      text-align: right;
+    .panel {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
     }
 
-    .now-tag {
-      display: inline-block;
-      font-size: 9.5px;
+    .panel.active {
+      display: block;
+    }
+
+    /* Schedule Grid */
+    .schedule-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .schedule-header h2 {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .clock {
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .schedule-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 10px;
+    }
+
+    .slot {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.45);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      transition: background 0.15s ease;
+    }
+
+    .slot:hover {
+      background: var(--card-hover);
+    }
+
+    .slot.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .slot-time {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+
+    .slot-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .slot-badge {
+      font-size: 10px;
       font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: var(--live);
+      color: #fff;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      background: var(--accent);
-      color: #fff;
-      padding: 2px 6px;
-      border-radius: 999px;
-      margin-left: 6px;
-      vertical-align: middle;
+      flex-shrink: 0;
     }
 
-    /* Live Chat Card */
-    .chat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
+    /* Cbox */
+    .cbox-wrap iframe {
+      width: 100%;
+      height: 450px;
+      border: 0;
+      border-radius: 12px;
+      background: #fff;
     }
 
-    .chat-title {
-      font-size: 15px;
-      font-weight: 800;
-      margin-bottom: 4px;
-      color: var(--text);
-    }
-
-    .chat-sub {
+    footer {
+      text-align: center;
       font-size: 12px;
       color: var(--muted);
-      line-height: 1.5;
-      margin-bottom: 12px;
+      margin-top: 22px;
     }
 
-    .chat-frame {
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: #0f1115;
-    }
-
-    .footer {
-      font-size: 11.5px;
-      color: var(--muted);
-      line-height: 1.6;
-      border-top: 1px solid var(--border);
-      padding-top: 14px;
-    }
-
-    .footer strong {
-      color: #d1d5db;
+    @media (max-width: 600px) {
+      .volume-wrap {
+        width: 100%;
+        margin-left: 0;
+      }
+      .btn-play, .btn-wa {
+        flex: 1;
+        justify-content: center;
+      }
     }
   </style>
 </head>
 <body>
-  <main class="container">
-    <div class="badge">
-      <span class="dot"></span>
-      ON-AIR STREAMING 24 JAM
-    </div>
-
-    <h1>Cendrawasih <span class="freq">FM 92.0</span></h1>
-    <p class="subtitle">Siaran Langsung dari Dampit, Kabupaten Malang.<br />Musik, Informasi, dan Hiburan Setiap Hari.</p>
-
-    <div class="player-box">
-      <div
-        data-type="newStreamPlayer"
-        data-publicToken="48d0f881-1d39-4ce2-b9dd-adcd5a3679dd"
-        data-theme="dark"
-        data-color="e81e4d"
-        data-channelId="a3607dea-c132-4ab3-8130-00ddfbc37615"
-        data-rendered="false"
-        class="cstrEmbed"
-      >
-        <a href="https://www.caster.fm">Shoutcast Hosting</a>
-        <a href="https://www.caster.fm">Stream Hosting</a>
-        <a href="https://www.caster.fm">Radio Server Hosting</a>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo-badge">92.0</div>
+        <div>
+          <h1>Cendrawasih FM 92.0</h1>
+          <p>Sedulur Setia &bull; Dampit, Kabupaten Malang</p>
+        </div>
       </div>
+      <div class="live-pill">
+        <span class="dot"></span> ON AIR 24 JAM
+      </div>
+    </header>
+
+    <section class="player-card">
+      <div class="now-air-label">Program Saat Ini</div>
+      <div class="now-air-title" id="currentProgramTitle">Memuat jadwal...</div>
+      <div class="now-air-time" id="currentProgramTime">--:-- – --:-- WIB</div>
+
+      <div class="controls">
+        <button class="btn-play" id="playBtn" onclick="togglePlay()">
+          <span id="playIcon">&#9654;</span>
+          <span id="playLabel">Putar Radio</span>
+        </button>
+
+        <a class="btn-wa" href="https://wa.me/628990650024?text=Halo%20Cendrawasih%20FM%2092.0%2C%20saya%20mau%20request%20lagu%3A%20" target="_blank" rel="noopener">
+          Request via WA
+        </a>
+
+        <div class="volume-wrap">
+          <span>Volume</span>
+          <input type="range" id="volumeSlider" min="0" max="1" step="0.05" value="0.9" oninput="setVolume(this.value)" />
+        </div>
+      </div>
+
+      <div class="status-text" id="streamStatus">Klik "Putar Radio" untuk mendengarkan siaran langsung (96 Kbps).</div>
+      <audio id="radioAudio" preload="none" src="https://sapircast.caster.fm:13922/wwzc8"></audio>
+    </section>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('jadwal', this)">Jadwal Siaran 24 Jam</button>
+      <button class="tab-btn" onclick="switchTab('chat', this)">Live Chat Pendengar</button>
     </div>
 
-    <p class="play-hint">Jika suara belum berjalan otomatis, ketuk tombol <strong>Play</strong> di atas.</p>
+    <section class="panel active" id="panel-jadwal">
+      <div class="schedule-header">
+        <h2>Susunan Program Harian (WIB)</h2>
+        <div class="clock" id="liveClock">--:--:-- WIB</div>
+      </div>
+      <div class="schedule-list" id="scheduleList"></div>
+    </section>
 
-    <a
-      class="wa-btn"
-      href="https://wa.me/6281234567890?text=Halo%20Cendrawasih%20FM%2092.0%2C%20saya%20mau%20request%20lagu%3A%0AJudul%20%2F%20Penyanyi%3A%20%0ASalam%20untuk%3A%20"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .11 5.36.11 11.95c0 2.1.55 4.16 1.6 5.97L0 24l6.26-1.64a11.9 11.9 0 0 0 5.8 1.48h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.5-8.41ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.88 9.88 0 0 1-1.52-5.24c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.85-9.92 9.85Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/>
-      </svg>
-      Request Lagu via WhatsApp
-    </a>
-
-    <!-- Navigasi Tab -->
-    <div class="tabs" role="tablist">
-      <button class="tab-btn active" type="button" data-tab="jadwal" role="tab" aria-selected="true">
-        Program Acara
-      </button>
-      <button class="tab-btn" type="button" data-tab="chat" role="tab" aria-selected="false">
-        Live Chat
-      </button>
-    </div>
-
-    <!-- Tab 1: Program Acara -->
-    <section id="tab-jadwal" class="tab-panel active" role="tabpanel">
-      <div class="schedule-list" id="scheduleList">
-        <div class="schedule-item" data-start="6" data-end="8">
-          <span class="sch-time">06.00 – 07.30</span>
-          <span class="sch-name">Remix</span>
-        </div>
-        <div class="schedule-item" data-start="8" data-end="11">
-          <span class="sch-time">07.30 – 09.00</span>
-          <span class="sch-name">New Release</span>
-        </div>
-        <div class="schedule-item" data-start="11" data-end="13">
-          <span class="sch-time">09.00 – 11.00</span>
-          <span class="sch-name">Danosta</span>
-        </div>
-        <div class="schedule-item" data-start="13" data-end="15">
-          <span class="sch-time">11.00 – 12.00</span>
-          <span class="sch-name">Tembang Kenangan</span>
-        </div>
-        <div class="schedule-item" data-start="15" data-end="16">
-          <span class="sch-time">12.00 – 13.00</span>
-          <span class="sch-name">Pop Indo</span>
-        </div>
-        <div class="schedule-item" data-start="16" data-end="17">
-          <span class="sch-time">13.00 – 15.00</span>
-          <span class="sch-name">Koplo</span>
-        </div>
-        <div class="schedule-item" data-start="17" data-end="18">
-          <span class="sch-time">15.00 – 16.00</span>
-          <span class="sch-name">Gending</span>
-        </div>
-        <div class="schedule-item" data-start="18" data-end="20">
-          <span class="sch-time">16.00 – 17.00</span>
-          <span class="sch-name">Indo Chart</span>
-        </div>
-        <div class="schedule-item" data-start="20" data-end="22">
-          <span class="sch-time">17.00 – 18.00</span>
-          <span class="sch-name">Religi</span>
-        </div>
-        <div class="schedule-item" data-start="20" data-end="22">
-          <span class="sch-time">18.00 – 20.00</span>
-          <span class="sch-name">Jawa</span>
-        </div>
-        <div class="schedule-item" data-start="20" data-end="22">
-          <span class="sch-time">20.00 – 21.00</span>
-          <span class="sch-name">Musik Request</span>
-        </div>
-        <div class="schedule-item" data-start="20" data-end="22">
-          <span class="sch-time">21.00 - 06.00</span>
-          <span class="sch-name">Pengantar Tidur</span>
-        </div>
+    <section class="panel" id="panel-chat">
+      <div class="cbox-wrap">
+        <iframe src="https://www5.cbox.ws/box/?boxid=970127&boxtag=cendrawasih&sec=main" allowtransparency="yes" allow="autoplay"></iframe>
       </div>
     </section>
 
-    <!-- Tab 2: Live Chat Pendengar (Cbox) -->
-    <section id="tab-chat" class="tab-panel" role="tabpanel">
-      <div class="chat-card">
-        <div class="chat-title">Live Chat Pendengar</div>
-        <p class="chat-sub">Kirim salam, sapa penyiar, atau ngobrol bareng pendengar Cendrawasih FM 92.0.</p>
-        <div class="chat-frame">
-          <iframe
-            src="https://www5.cbox.ws/box/?boxid=970127&boxtag=pAVoIB"
-            width="100%"
-            height="450"
-            allowtransparency="yes"
-            allow="autoplay"
-            frameborder="0"
-            marginheight="0"
-            marginwidth="0"
-            scrolling="auto"
-          ></iframe>
-        </div>
-      </div>
-    </section>
+    <footer>
+      &copy; 2026 Cendrawasih FM 92.0 Dampit &bull; Streaming 24 Jam Nonstop
+    </footer>
+  </div>
 
-    <div class="footer">
-      <strong>Studio:</strong> Jl. Semeru Selatan, Dampit, Kab. Malang • <strong>92.0 MHz FM</strong><br />
-      &copy; 2026 Cendrawasih Group
-    </div>
-  </main>
-
-  <script src="https://cdn.cloud.caster.fm/widgets/embed.js"></script>
   <script>
-    // Navigasi Tab
-    const tabBtns = document.querySelectorAll('.tab-btn');
-    const tabPanels = document.querySelectorAll('.tab-panel');
+    // Sesuaikan URL stream HTTPS Caster.fm jika berbeda di dashboard Anda
+    const STREAM_URL = 'https://sapircast.caster.fm:13922/wwzc8';
 
-    tabBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const target = btn.dataset.tab;
-        tabBtns.forEach(b => {
-          b.classList.remove('active');
-          b.setAttribute('aria-selected', 'false');
+    const SCHEDULE = [
+      { start: 4 * 60,       end: 6 * 60,       label: 'Menjemput Fajar',  range: '04:00 – 05:59' },
+      { start: 6 * 60,       end: 7 * 60 + 30,  label: 'Remix',            range: '06:00 – 07:29' },
+      { start: 7 * 60 + 30,  end: 9 * 60,       label: 'New Release',      range: '07:30 – 08:59' },
+      { start: 9 * 60,       end: 11 * 60,      label: 'Danosta',          range: '09:00 – 10:59' },
+      { start: 11 * 60,      end: 12 * 60,      label: 'Tembang Kenangan', range: '11:00 – 11:59' },
+      { start: 12 * 60,      end: 13 * 60,      label: 'Pop Indo',         range: '12:00 – 12:59' },
+      { start: 13 * 60,      end: 15 * 60,      label: 'Koplo',            range: '13:00 – 14:59' },
+      { start: 15 * 60,      end: 16 * 60,      label: 'Gending',          range: '15:00 – 15:59' },
+      { start: 16 * 60,      end: 17 * 60,      label: 'Indo Chart',       range: '16:00 – 16:59' },
+      { start: 17 * 60,      end: 18 * 60,      label: 'Religi',           range: '17:00 – 17:59' },
+      { start: 18 * 60,      end: 20 * 60,      label: 'Jawa',             range: '18:00 – 19:59' },
+      { start: 20 * 60,      end: 21 * 60,      label: 'Musik Request',    range: '20:00 – 20:59' },
+      { start: 21 * 60,      end: 24 * 60,      label: 'Pengantar Tidur',  range: '21:00 – 03:59' }
+    ];
+
+    const audio = document.getElementById('radioAudio');
+    const playIcon = document.getElementById('playIcon');
+    const playLabel = document.getElementById('playLabel');
+    const streamStatus = document.getElementById('streamStatus');
+    let isPlaying = false;
+
+    audio.volume = 0.9;
+
+    function togglePlay() {
+      if (!isPlaying) {
+        streamStatus.textContent = 'Menghubungkan ke server siaran...';
+        audio.src = STREAM_URL + '?t=' + Date.now();
+        audio.play().then(() => {
+          isPlaying = true;
+          playIcon.innerHTML = '&#10074;&#10074;';
+          playLabel.textContent = 'Jeda Radio';
+          streamStatus.textContent = 'Sedang terhubung — Streaming 96 Kbps';
+        }).catch(() => {
+          streamStatus.textContent = 'Gagal memutar stream. Pastikan server aktif atau coba klik Putar lagi.';
         });
-        tabPanels.forEach(p => p.classList.remove('active'));
-
-        btn.classList.add('active');
-        btn.setAttribute('aria-selected', 'true');
-        document.getElementById('tab-' + target).classList.add('active');
-      });
-    });
-
-    // Penanda otomatis acara yang sedang berlangsung
-    function highlightCurrentProgram() {
-      const hour = new Date().getHours();
-      document.querySelectorAll('.schedule-item').forEach(item => {
-        const start = Number(item.dataset.start);
-        const end = Number(item.dataset.end);
-        const nameEl = item.querySelector('.sch-name');
-        const oldTag = nameEl.querySelector('.now-tag');
-        if (oldTag) oldTag.remove();
-
-        if (hour >= start && hour < end) {
-          item.classList.add('now');
-          const tag = document.createElement('span');
-          tag.className = 'now-tag';
-          tag.textContent = 'LIVE';
-          nameEl.appendChild(tag);
-        } else {
-          item.classList.remove('now');
-        }
-      });
+      } else {
+        audio.pause();
+        audio.src = '';
+        isPlaying = false;
+        playIcon.innerHTML = '&#9654;';
+        playLabel.textContent = 'Putar Radio';
+        streamStatus.textContent = 'Siaran dijeda.';
+      }
     }
-    highlightCurrentProgram();
-    setInterval(highlightCurrentProgram, 60000);
 
-    // Mencoba memicu klik tombol Play otomatis jika diizinkan browser
-    window.addEventListener('load', () => {
-      let attempts = 0;
-      const timer = setInterval(() => {
-        attempts++;
-        const playBtn = document.querySelector('.cstrEmbed button, .cstrEmbed [role="button"], .cstrEmbed .play-btn');
-        if (playBtn) {
-          try { playBtn.click(); } catch (e) {}
-          clearInterval(timer);
-        }
-        if (attempts >= 10) clearInterval(timer);
-      }, 600);
-    });
+    function setVolume(val) {
+      audio.volume = val;
+    }
+
+    function switchTab(name, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('panel-' + name).classList.add('active');
+    }
+
+    function getActiveIndex(minutes) {
+      if (minutes < 4 * 60 || minutes >= 21 * 60) {
+        return SCHEDULE.length - 1; // Pengantar Tidur
+      }
+      for (let i = 0; i < SCHEDULE.length - 1; i++) {
+        if (minutes >= SCHEDULE[i].start && minutes < SCHEDULE[i].end) return i;
+      }
+      return 0;
+    }
+
+    function updateSchedule() {
+      const now = new Date();
+      // Konversi ke WIB (UTC+7)
+      const wib = new Date(now.getTime() + (now.getTimezoneOffset() + 420) * 60000);
+      const hh = String(wib.getHours()).padStart(2, '0');
+      const mm = String(wib.getMinutes()).padStart(2, '0');
+      const ss = String(wib.getSeconds()).padStart(2, '0');
+      document.getElementById('liveClock').textContent = `${hh}:${mm}:${ss} WIB`;
+
+      const mins = wib.getHours() * 60 + wib.getMinutes();
+      const activeIdx = getActiveIndex(mins);
+      const current = SCHEDULE[activeIdx];
+
+      document.getElementById('currentProgramTitle').textContent = current.label;
+      document.getElementById('currentProgramTime').textContent = `${current.range} WIB`;
+
+      const listEl = document.getElementById('scheduleList');
+      listEl.innerHTML = SCHEDULE.map((item, idx) => {
+        const isActive = idx === activeIdx;
+        return `
+          <div class="slot ${isActive ? 'active' : ''}">
+            <div>
+              <div class="slot-time">${item.range} WIB</div>
+              <div class="slot-name">${item.label}</div>
+            </div>
+            ${isActive ? '<span class="slot-badge">ON AIR</span>' : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    updateSchedule();
+    setInterval(updateSchedule, 1000);
   </script>
 </body>
 </html>
