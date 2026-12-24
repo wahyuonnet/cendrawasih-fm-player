@@ -279,6 +279,32 @@
     .ad-card h3 { font-size: 13px; padding: 10px 11px 11px; }
     .ads-empty { color: var(--muted); font-size: 13px; padding: 14px 0; }
 
+
+    .ticker {
+      display: flex; align-items: center; gap: 12px; overflow: hidden;
+      background: linear-gradient(90deg, #92400e, #b45309);
+      color: #fff; border: 1px solid rgba(245,158,11,.45);
+      border-radius: 12px; padding: 10px 0; margin: -2px 0 18px;
+    }
+    .ticker-label {
+      flex: 0 0 auto; padding: 2px 12px; font-size: 11px;
+      font-weight: 800; letter-spacing: .08em; border-right: 1px solid rgba(255,255,255,.3);
+    }
+    .ticker-window { min-width: 0; overflow: hidden; flex: 1; }
+    .ticker-track {
+      display: inline-flex; white-space: nowrap; min-width: max-content;
+      animation: ticker-scroll 32s linear infinite;
+    }
+    .ticker-track span { padding-right: 56px; font-size: 12px; font-weight: 600; }
+    .ticker:hover .ticker-track { animation-play-state: paused; }
+    @keyframes ticker-scroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ticker-track { animation: none; white-space: normal; min-width: 0; }
+    }
+
     footer {
       text-align: center;
       font-size: 12px;
@@ -301,6 +327,15 @@
         <span class="dot"></span> ON AIR 24 JAM
       </div>
     </header>
+
+
+    <div class="ticker" role="region" aria-label="Informasi Cendrawasih FM">
+      <div class="ticker-label">INFO</div>
+      <div class="ticker-window"><div class="ticker-track" id="tickerTrack">
+        <span>Selamat mendengarkan Cendrawasih FM 92.0 — Sedulur Setia Dampit. Tetap bersama kami dan nikmati siaran musik pilihan 24 jam.</span>
+        <span aria-hidden="true">Selamat mendengarkan Cendrawasih FM 92.0 — Sedulur Setia Dampit. Tetap bersama kami dan nikmati siaran musik pilihan 24 jam.</span>
+      </div></div>
+    </div>
 
     <section class="player-card">
       <div class="now-air-row">
@@ -453,6 +488,7 @@
     }
 
     loadAds();
+    loadTicker();
     updateSchedule();
     setInterval(updateSchedule, 1000);
   </script>
