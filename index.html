@@ -487,10 +487,26 @@
       }
     }
 
-    loadAds();
-    loadTicker();
+    // Jalankan jadwal lebih dahulu agar tetap tampil meski fitur lain gagal.
     updateSchedule();
     setInterval(updateSchedule, 1000);
+    loadAds();
+
+    async function loadTicker() {
+      const track = document.getElementById('tickerTrack');
+      if (!track) return;
+      try {
+        const response = await fetch('./assets/running-text.json', { cache: 'no-cache' });
+        if (!response.ok) return;
+        const messages = await response.json();
+        if (!Array.isArray(messages) || messages.length === 0) return;
+        const safe = messages.filter(Boolean).join('  •  ').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+        if (safe) track.innerHTML = '<span>' + safe + '</span><span aria-hidden="true">' + safe + '</span>';
+      } catch (error) {
+        // Teks bawaan tetap tampil jika file pesan tidak dapat dimuat.
+      }
+    }
+    loadTicker();
   </script>
 </body>
 </html>
