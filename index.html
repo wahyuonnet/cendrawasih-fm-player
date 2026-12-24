@@ -545,7 +545,13 @@
     const TETROMINOES=[{s:[[1,1,1,1]],c:'#38bdf8'},{s:[[1,1],[1,1]],c:'#facc15'},{s:[[0,1,0],[1,1,1]],c:'#c084fc'},{s:[[1,0,0],[1,1,1]],c:'#fb923c'},{s:[[0,0,1],[1,1,1]],c:'#60a5fa'},{s:[[1,1,0],[0,1,1]],c:'#4ade80'},{s:[[0,1,1],[1,1,0]],c:'#fb7185'}];
     function initTetris(){gameState={board:Array.from({length:20},()=>Array(10).fill(0)),piece:null};gameMessage('Susun balok dan jangan biarkan papan penuh.');spawnPiece();gameTimer=setInterval(()=>{if(!movePiece(0,1))lockPiece()},650);drawTetris()}
     function spawnPiece(){const t=TETROMINOES[Math.floor(Math.random()*TETROMINOES.length)];gameState.piece={shape:t.s.map(r=>r.slice()),color:t.c,x:3,y:0};if(collides(gameState.piece,0,0))finishGame('Permainan selesai.')}
-    function collides(p,dx,dy,shape=p.shape){return shape.some((row,y)=>row.some((v,x)=>v&&(p.x+x+dx<0||p.x+x+dx>=10||p.y+y+dy>=20||(p.y+y+dy>=0&&gameState.board[p.y+y+dy][p.x+x+dx])))}
+    function collides(p,dx,dy,shape=p.shape){
+      return shape.some((row,y)=>row.some((v,x)=>{
+        if(!v) return false;
+        const nx=p.x+x+dx, ny=p.y+y+dy;
+        return nx<0 || nx>=10 || ny>=20 || (ny>=0 && gameState.board[ny][nx]);
+      }));
+    }
     function movePiece(dx,dy){if(!gameState.piece||collides(gameState.piece,dx,dy))return false;gameState.piece.x+=dx;gameState.piece.y+=dy;drawTetris();return true}
     function rotatePiece(){const p=gameState.piece,r=p.shape[0].map((_,i)=>p.shape.map(row=>row[i]).reverse());if(!collides(p,0,0,r))p.shape=r;drawTetris()}
     function dropPiece(){if(!movePiece(0,1))lockPiece()}
