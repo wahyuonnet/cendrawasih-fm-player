@@ -292,17 +292,14 @@
     }
     .ticker-window { min-width: 0; overflow: hidden; flex: 1; }
     .ticker-track {
-      display: inline-flex; white-space: nowrap; min-width: max-content;
+      display: inline-flex; flex: 0 0 auto; white-space: nowrap; min-width: max-content;
       animation: ticker-scroll 32s linear infinite;
+      will-change: transform;
     }
     .ticker-track span { padding-right: 56px; font-size: 12px; font-weight: 600; }
-    .ticker:hover .ticker-track { animation-play-state: paused; }
     @keyframes ticker-scroll {
       from { transform: translateX(0); }
       to { transform: translateX(-50%); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .ticker-track { animation: none; white-space: normal; min-width: 0; }
     }
 
     footer {
