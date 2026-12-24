@@ -249,6 +249,36 @@
       background: #fff;
     }
 
+
+    .ads-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-top: 18px;
+    }
+    .ads-heading { margin-bottom: 14px; }
+    .ads-heading h2 { font-size: 18px; margin-bottom: 4px; }
+    .ads-heading p { color: var(--muted); font-size: 13px; }
+    .ads-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 12px;
+    }
+    .ad-card {
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: rgba(15, 23, 42, .55);
+    }
+    .ad-card a { display: block; color: inherit; text-decoration: none; }
+    .ad-card img {
+      display: block; width: 100%; aspect-ratio: 4 / 3;
+      object-fit: cover; background: #0f172a;
+    }
+    .ad-card h3 { font-size: 13px; padding: 10px 11px 11px; }
+    .ads-empty { color: var(--muted); font-size: 13px; padding: 14px 0; }
+
     footer {
       text-align: center;
       font-size: 12px;
@@ -320,6 +350,17 @@
       </div>
     </section>
 
+
+    <section class="ads-section" id="space-iklan">
+      <div class="ads-heading">
+        <h2>Space Iklan</h2>
+        <p>Informasi dan promosi dari mitra Cendrawasih FM 92.0.</p>
+      </div>
+      <div class="ads-grid" id="adsGrid">
+        <p class="ads-empty">Memuat informasi iklan...</p>
+      </div>
+    </section>
+
     <footer>
       &copy; 2026 Cendrawasih FM 92.0 Dampit &bull; Streaming 24 Jam Nonstop
     </footer>
@@ -387,6 +428,31 @@
       }).join('');
     }
 
+
+    async function loadAds() {
+      const grid = document.getElementById('adsGrid');
+      try {
+        const response = await fetch('./assets/iklan/iklan.json', { cache: 'no-cache' });
+        if (!response.ok) throw new Error('Daftar iklan belum tersedia');
+        const ads = await response.json();
+        if (!Array.isArray(ads) || ads.length === 0) {
+          grid.innerHTML = '<p class="ads-empty">Belum ada iklan yang ditampilkan.</p>';
+          return;
+        }
+        grid.innerHTML = ads.map(ad => {
+          const image = String(ad.image || '');
+          const title = String(ad.title || 'Informasi iklan');
+          const href = String(ad.link || image);
+          if (!/^[-a-zA-Z0-9_./]+$/.test(image) || !/^https?:\/\//i.test(href) && !/^[-a-zA-Z0-9_./]+$/.test(href)) return '';
+          const safeTitle = title.replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+          return '<article class="ad-card"><a href="' + href + '" target="_blank" rel="noopener"><img src="./assets/iklan/' + image + '" alt="' + safeTitle + '" loading="lazy"><h3>' + safeTitle + '</h3></a></article>';
+        }).join('') || '<p class="ads-empty">Belum ada iklan yang ditampilkan.</p>';
+      } catch (error) {
+        grid.innerHTML = '<p class="ads-empty">Space iklan sedang belum tersedia.</p>';
+      }
+    }
+
+    loadAds();
     updateSchedule();
     setInterval(updateSchedule, 1000);
   </script>
