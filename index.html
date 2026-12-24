@@ -442,7 +442,7 @@
         grid.innerHTML = ads.map(ad => {
           const image = String(ad.image || '');
           const title = String(ad.title || 'Informasi iklan');
-          const href = String(ad.link || image);
+          const href = String(ad.link || ('./assets/iklan/' + image));
           if (!/^[-a-zA-Z0-9_./]+$/.test(image) || !/^https?:\/\//i.test(href) && !/^[-a-zA-Z0-9_./]+$/.test(href)) return '';
           const safeTitle = title.replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
           return '<article class="ad-card"><a href="' + href + '" target="_blank" rel="noopener"><img src="./assets/iklan/' + image + '" alt="' + safeTitle + '" loading="lazy"><h3>' + safeTitle + '</h3></a></article>';
