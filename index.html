@@ -302,6 +302,25 @@
       to { transform: translateX(-50%); }
     }
 
+    .game-section{background:linear-gradient(145deg,#1e293b,#172033);border:1px solid var(--border);border-radius:18px;padding:20px;margin:18px 0}
+    .game-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+    .game-heading h2{font-size:20px;font-weight:800}.game-heading p{color:var(--muted);font-size:12px;margin-top:3px}
+    .game-tag{color:var(--accent);background:var(--accent-soft);border:1px solid rgba(245,158,11,.25);border-radius:999px;padding:5px 10px;font-size:11px;font-weight:800}
+    .game-picker{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:14px}
+    .game-choice{border:1px solid var(--border);border-radius:12px;background:#0f172a;color:var(--muted);padding:11px 8px;cursor:pointer;font-weight:800;font-size:13px}
+    .game-choice.active{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+    .game-stage{background:#0b1220;border:1px solid #334155;border-radius:14px;padding:12px}
+    .game-status{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px;font-size:13px;color:var(--muted)}
+    .game-status strong{color:var(--accent);font-size:16px}
+    #gameCanvas{display:block;width:100%;max-width:600px;height:auto;aspect-ratio:5/3;margin:0 auto;background:#080f1d;border-radius:9px;touch-action:manipulation}
+    .game-controls{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+    .game-control{min-width:48px;padding:10px 14px;border:1px solid #475569;border-radius:10px;background:#1e293b;color:#fff;font-weight:800;cursor:pointer}
+    .game-control.primary{background:linear-gradient(135deg,#f59e0b,#d97706);color:#111827;border-color:#f59e0b}
+    .game-help{text-align:center;color:var(--muted);font-size:11px;margin-top:10px}
+    .secondary-tools{margin-top:18px}.secondary-tools .tabs{margin-bottom:10px}
+    .secondary-label{color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.08em;margin:0 2px 8px}
+    @media(max-width:520px){.game-section{padding:14px}.game-choice{font-size:12px;padding:10px 4px}.game-stage{padding:8px}}
+
     footer {
       text-align: center;
       font-size: 12px;
@@ -363,12 +382,30 @@
       </div>
     </section>
 
-    <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab('jadwal', this)">Jadwal Siaran 24 Jam</button>
-      <button class="tab-btn" onclick="switchTab('chat', this)">Live Chat Pendengar</button>
+    <section class="game-section" id="game-corner">
+      <div class="game-heading"><div><h2>🎮 Game Corner</h2><p>Mainkan game ringan sambil tetap mendengarkan Cendrawasih FM 92.0.</p></div><span class="game-tag">PLAY &amp; LISTEN</span></div>
+      <div class="game-picker" role="group" aria-label="Pilih permainan">
+        <button class="game-choice active" data-game="tetris" onclick="selectGame('tetris')">🧱 Tetris</button>
+        <button class="game-choice" data-game="snake" onclick="selectGame('snake')">🐍 Snake</button>
+        <button class="game-choice" data-game="flappy" onclick="selectGame('flappy')">🐤 Flappy</button>
+      </div>
+      <div class="game-stage">
+        <div class="game-status"><span id="gameMessage">Siap bermain? Tekan Mulai.</span><span>SKOR <strong id="gameScore">0</strong></span></div>
+        <canvas id="gameCanvas" width="600" height="360" aria-label="Area permainan"></canvas>
+        <div class="game-controls" id="gameControls"></div>
+        <p class="game-help" id="gameHelp">Gunakan tombol panah atau tombol di layar. Radio tetap berjalan saat bermain.</p>
+      </div>
+    </section>
+
+    <div class="secondary-tools">
+      <div class="secondary-label">INFO LAINNYA</div>
+      <div class="tabs">
+        <button class="tab-btn" onclick="switchTab('jadwal', this)">Jadwal Siaran 24 Jam</button>
+        <button class="tab-btn" onclick="switchTab('chat', this)">Live Chat Pendengar</button>
+      </div>
     </div>
 
-    <section class="panel active" id="panel-jadwal">
+    <section class="panel" id="panel-jadwal">
       <div class="schedule-header">
         <h2>Susunan Program Harian (WIB)</h2>
         <div class="clock" id="liveClock">--:--:-- WIB</div>
@@ -460,6 +497,67 @@
       }).join('');
     }
 
+
+    // Game Corner: berjalan di browser, terpisah dari pemutar radio.
+    const gameCanvas=document.getElementById('gameCanvas'), gameCtx=gameCanvas.getContext('2d');
+    let selectedGame='tetris',gameTimer=null,gameRunning=false,score=0,gameState={};
+    function scoreSet(n){score=n;document.getElementById('gameScore').textContent=String(n)}
+    function gameMessage(t){document.getElementById('gameMessage').textContent=t}
+    function stopGame(){if(gameTimer)clearInterval(gameTimer);gameTimer=null;gameRunning=false}
+    function setControls(){
+      const c=document.getElementById('gameControls');
+      const btn=(label,action)=>'<button class="game-control" onclick="gameAction(\''+action+'\')">'+label+'</button>';
+      let controls='';
+      if(selectedGame==='tetris') controls=btn('◀','left')+btn('▼','down')+btn('▶','right')+btn('↻','rotate');
+      if(selectedGame==='snake') controls=btn('◀','left')+btn('▲','up')+btn('▼','down')+btn('▶','right');
+      if(selectedGame==='flappy') controls=btn('LOMPAT ⬆','jump');
+      c.innerHTML=controls+'<button class="game-control primary" id="gameStart" onclick="startGame()">Mulai</button>';
+    }
+    function selectGame(name){
+      stopGame();selectedGame=name;scoreSet(0);setControls();
+      document.querySelectorAll('.game-choice').forEach(b=>b.classList.toggle('active',b.dataset.game===name));
+      const help={tetris:'Panah kiri/kanan untuk geser, bawah untuk turun, atas atau ↻ untuk putar.',snake:'Gunakan tombol panah atau tombol layar untuk mengarahkan ular.',flappy:'Ketuk area permainan, tekan spasi, atau tombol LOMPAT untuk terbang.'};
+      document.getElementById('gameHelp').textContent=help[name];gameMessage('Siap bermain? Tekan Mulai.');drawGameIntro();
+    }
+    function drawGameIntro(){
+      const c=gameCtx;c.fillStyle='#080f1d';c.fillRect(0,0,600,360);c.textAlign='center';c.fillStyle='#f59e0b';c.font='bold 30px system-ui';
+      c.fillText(({tetris:'TETRIS',snake:'SNAKE',flappy:'FLAPPY'})[selectedGame],300,150);c.fillStyle='#cbd5e1';c.font='16px system-ui';c.fillText('Cendrawasih FM 92.0',300,185);c.font='13px system-ui';c.fillText('Tekan MULAI untuk bermain',300,220);
+    }
+    function startGame(){
+      stopGame();scoreSet(0);gameRunning=true;document.getElementById('gameStart').textContent='Ulangi';
+      if(selectedGame==='tetris')initTetris();if(selectedGame==='snake')initSnake();if(selectedGame==='flappy')initFlappy();
+    }
+    function finishGame(msg){stopGame();gameMessage(msg+' Skor: '+score+'. Tekan Ulangi untuk bermain lagi.');document.getElementById('gameStart').textContent='Ulangi'}
+    function gameAction(a){
+      if(!gameRunning)return;
+      if(selectedGame==='tetris'){if(a==='left')movePiece(-1,0);if(a==='right')movePiece(1,0);if(a==='down')dropPiece();if(a==='rotate')rotatePiece()}
+      if(selectedGame==='snake'){const d={left:[-1,0],right:[1,0],up:[0,-1],down:[0,1]}[a];if(d&&!(d[0]===-gameState.dir[0]&&d[1]===-gameState.dir[1]))gameState.nextDir=d}
+      if(selectedGame==='flappy'&&a==='jump')flap();
+    }
+    document.addEventListener('keydown',e=>{
+      if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' '].includes(e.key)&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName))e.preventDefault();
+      if(e.key==='ArrowLeft')gameAction('left');if(e.key==='ArrowRight')gameAction('right');
+      if(e.key==='ArrowDown')gameAction('down');if(e.key==='ArrowUp')gameAction(selectedGame==='tetris'?'rotate':'up');if(e.key===' ')gameAction('jump');
+    });
+    gameCanvas.addEventListener('pointerdown',()=>{if(selectedGame==='flappy')gameAction('jump')});
+
+    const TETROMINOES=[{s:[[1,1,1,1]],c:'#38bdf8'},{s:[[1,1],[1,1]],c:'#facc15'},{s:[[0,1,0],[1,1,1]],c:'#c084fc'},{s:[[1,0,0],[1,1,1]],c:'#fb923c'},{s:[[0,0,1],[1,1,1]],c:'#60a5fa'},{s:[[1,1,0],[0,1,1]],c:'#4ade80'},{s:[[0,1,1],[1,1,0]],c:'#fb7185'}];
+    function initTetris(){gameState={board:Array.from({length:20},()=>Array(10).fill(0)),piece:null};gameMessage('Susun balok dan jangan biarkan papan penuh.');spawnPiece();gameTimer=setInterval(()=>{if(!movePiece(0,1))lockPiece()},650);drawTetris()}
+    function spawnPiece(){const t=TETROMINOES[Math.floor(Math.random()*TETROMINOES.length)];gameState.piece={shape:t.s.map(r=>r.slice()),color:t.c,x:3,y:0};if(collides(gameState.piece,0,0))finishGame('Permainan selesai.')}
+    function collides(p,dx,dy,shape=p.shape){return shape.some((row,y)=>row.some((v,x)=>v&&(p.x+x+dx<0||p.x+x+dx>=10||p.y+y+dy>=20||(p.y+y+dy>=0&&gameState.board[p.y+y+dy][p.x+x+dx])))}
+    function movePiece(dx,dy){if(!gameState.piece||collides(gameState.piece,dx,dy))return false;gameState.piece.x+=dx;gameState.piece.y+=dy;drawTetris();return true}
+    function rotatePiece(){const p=gameState.piece,r=p.shape[0].map((_,i)=>p.shape.map(row=>row[i]).reverse());if(!collides(p,0,0,r))p.shape=r;drawTetris()}
+    function dropPiece(){if(!movePiece(0,1))lockPiece()}
+    function lockPiece(){const p=gameState.piece;p.shape.forEach((row,y)=>row.forEach((v,x)=>{if(v&&p.y+y>=0)gameState.board[p.y+y][p.x+x]=p.color}));let n=0;gameState.board=gameState.board.filter(row=>{if(row.every(Boolean)){n++;return false}return true});while(gameState.board.length<20)gameState.board.unshift(Array(10).fill(0));if(n)scoreSet(score+[0,100,300,500,800][n]);spawnPiece();drawTetris()}
+    function drawTetris(){const c=gameCtx;c.fillStyle='#080f1d';c.fillRect(0,0,600,360);const z=17,ox=215,oy=10;c.strokeStyle='#263449';for(let y=0;y<20;y++)for(let x=0;x<10;x++){c.strokeRect(ox+x*z,oy+y*z,z,z);const v=gameState.board[y][x];if(v){c.fillStyle=v;c.fillRect(ox+x*z+1,oy+y*z+1,z-2,z-2)}}const p=gameState.piece;if(p)p.shape.forEach((row,y)=>row.forEach((v,x)=>{if(v){c.fillStyle=p.color;c.fillRect(ox+(p.x+x)*z+1,oy+(p.y+y)*z+1,z-2,z-2)}}))}
+    function initSnake(){gameState={snake:[{x:10,y:9},{x:9,y:9},{x:8,y:9}],dir:[1,0],nextDir:[1,0],food:{x:15,y:9}};gameMessage('Makan titik dan hindari menabrak diri sendiri.');gameTimer=setInterval(tickSnake,135);drawSnake()}
+    function tickSnake(){const s=gameState;s.dir=s.nextDir;const h={x:s.snake[0].x+s.dir[0],y:s.snake[0].y+s.dir[1]};if(h.x<0||h.x>=20||h.y<0||h.y>=12||s.snake.some(p=>p.x===h.x&&p.y===h.y)){finishGame('Ular menabrak!');return}s.snake.unshift(h);if(h.x===s.food.x&&h.y===s.food.y){scoreSet(score+10);let f;do{f={x:Math.floor(Math.random()*20),y:Math.floor(Math.random()*12)}}while(s.snake.some(p=>p.x===f.x&&p.y===f.y));s.food=f}else s.snake.pop();drawSnake()}
+    function drawSnake(){const c=gameCtx,z=25;c.fillStyle='#080f1d';c.fillRect(0,0,600,360);c.fillStyle='#ef4444';c.beginPath();c.arc(gameState.food.x*z+z/2,gameState.food.y*z+z/2,9,0,Math.PI*2);c.fill();gameState.snake.forEach((p,i)=>{c.fillStyle=i?'#16a34a':'#86efac';c.fillRect(p.x*z+2,p.y*z+2,z-4,z-4)})}
+    function initFlappy(){gameState={birdY:175,velocity:0,pipes:[],frame:0};gameMessage('Ketuk layar atau LOMPAT untuk menghindari rintangan.');gameTimer=setInterval(tickFlappy,30);drawFlappy()}
+    function flap(){gameState.velocity=-5.8}
+    function tickFlappy(){const s=gameState;s.frame++;s.velocity+=.28;s.birdY+=s.velocity;if(s.frame%58===0)s.pipes.push({x:620,gap:112,top:55+Math.random()*145,passed:false});s.pipes.forEach(p=>{p.x-=3.1;if(!p.passed&&p.x<95){p.passed=true;scoreSet(score+1)}});s.pipes=s.pipes.filter(p=>p.x>-60);if(s.birdY<12||s.birdY>345||s.pipes.some(p=>95>p.x-24&&95<p.x+24&&(s.birdY<p.top||s.birdY>p.top+p.gap))){finishGame('Burung menabrak rintangan.');return}drawFlappy()}
+    function drawFlappy(){const c=gameCtx,s=gameState;c.fillStyle='#0c2340';c.fillRect(0,0,600,360);c.fillStyle='#173b55';for(let i=0;i<8;i++)c.fillRect(i*90,40+(i%3)*22,42,4);c.fillStyle='#16a34a';s.pipes.forEach(p=>{c.fillRect(p.x,0,42,p.top);c.fillRect(p.x,p.top+p.gap,42,360-p.top-p.gap)});c.fillStyle='#fbbf24';c.beginPath();c.arc(95,s.birdY,13,0,Math.PI*2);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(100,s.birdY-4,3,0,Math.PI*2);c.fill();c.fillStyle='#f97316';c.fillRect(106,s.birdY-1,10,5);c.fillStyle='#94a3b8';c.font='13px system-ui';c.textAlign='center';c.fillText('TAP / LOMPAT',300,28)}
+    setControls();drawGameIntro();
 
     async function loadAds() {
       const grid = document.getElementById('adsGrid');
