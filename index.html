@@ -535,7 +535,8 @@
       if(selectedGame==='flappy'&&a==='jump')flap();
     }
     document.addEventListener('keydown',e=>{
-      if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' '].includes(e.key)&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName))e.preventDefault();
+      if(!gameRunning||['INPUT','TEXTAREA'].includes(document.activeElement.tagName))return;
+      if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' '].includes(e.key))e.preventDefault();
       if(e.key==='ArrowLeft')gameAction('left');if(e.key==='ArrowRight')gameAction('right');
       if(e.key==='ArrowDown')gameAction('down');if(e.key==='ArrowUp')gameAction(selectedGame==='tetris'?'rotate':'up');if(e.key===' ')gameAction('jump');
     });
