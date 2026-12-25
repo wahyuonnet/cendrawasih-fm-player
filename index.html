@@ -386,7 +386,7 @@
       <div class="game-heading"><div><h2>🎮 Game Corner</h2><p>Mainkan game ringan sambil tetap mendengarkan Cendrawasih FM 92.0.</p></div><span class="game-tag">PLAY &amp; LISTEN</span></div>
       <div class="game-picker" role="group" aria-label="Pilih permainan">
         <button class="game-choice active" data-game="tetris" onclick="selectGame('tetris')">🧱 Tetris</button>
-        <button class="game-choice" data-game="tictactoe" onclick="selectGame('tictactoe')">⭕ Tic Tac Toe</button>
+        <button class="game-choice" data-game="2048" onclick="selectGame('2048')">🔢 2048</button>
         <button class="game-choice" data-game="flappy" onclick="selectGame('flappy')">🐤 Flappy</button>
       </div>
       <div class="game-stage">
@@ -509,28 +509,29 @@
       const btn=(label,action)=>'<button class="game-control" onclick="gameAction(\''+action+'\')">'+label+'</button>';
       let controls='';
       if(selectedGame==='tetris') controls=btn('◀','left')+btn('▼','down')+btn('▶','right')+btn('↻','rotate');
-      if(selectedGame==='tictactoe') controls='';
+      if(selectedGame==='2048') controls=btn('◀','left')+btn('▲','up')+btn('▼','down')+btn('▶','right');
       if(selectedGame==='flappy') controls=btn('LOMPAT ⬆','jump');
       c.innerHTML=controls+'<button class="game-control primary" id="gameStart" onclick="startGame()">Mulai</button>';
     }
     function selectGame(name){
       stopGame();selectedGame=name;scoreSet(0);setControls();
       document.querySelectorAll('.game-choice').forEach(b=>b.classList.toggle('active',b.dataset.game===name));
-      const help={tetris:'Panah kiri/kanan untuk geser, bawah untuk turun, atas atau ↻ untuk putar.',tictactoe:'Kamu bermain sebagai X. Ketuk kotak untuk melawan komputer (O).',flappy:'Ketuk area permainan, tekan spasi, atau tombol LOMPAT untuk terbang.'};
+      const help={tetris:'Panah kiri/kanan untuk geser, bawah untuk turun, atas atau ↻ untuk putar.',2048:'Geser papan ke arah panah. Gabungkan angka yang sama untuk mengejar 2048.',flappy:'Ketuk area permainan, tekan spasi, atau tombol LOMPAT untuk terbang.'};
       document.getElementById('gameHelp').textContent=help[name];gameMessage('Siap bermain? Tekan Mulai.');drawGameIntro();
     }
     function drawGameIntro(){
       const c=gameCtx;c.fillStyle='#080f1d';c.fillRect(0,0,600,360);c.textAlign='center';c.fillStyle='#f59e0b';c.font='bold 30px system-ui';
-      c.fillText(({tetris:'TETRIS',tictactoe:'TIC TAC TOE',flappy:'FLAPPY'})[selectedGame],300,150);c.fillStyle='#cbd5e1';c.font='16px system-ui';c.fillText('Cendrawasih FM 92.0',300,185);c.font='13px system-ui';c.fillText('Tekan MULAI untuk bermain',300,220);
+      c.fillText(({tetris:'TETRIS',2048:'2048',flappy:'FLAPPY'})[selectedGame],300,150);c.fillStyle='#cbd5e1';c.font='16px system-ui';c.fillText('Cendrawasih FM 92.0',300,185);c.font='13px system-ui';c.fillText('Tekan MULAI untuk bermain',300,220);
     }
     function startGame(){
       stopGame();scoreSet(0);gameRunning=true;document.getElementById('gameStart').textContent='Ulangi';
-      if(selectedGame==='tetris')initTetris();if(selectedGame==='tictactoe')initTicTacToe();if(selectedGame==='flappy')initFlappy();
+      if(selectedGame==='tetris')initTetris();if(selectedGame==='2048')init2048();if(selectedGame==='flappy')initFlappy();
     }
     function finishGame(msg){stopGame();gameMessage(msg+' Skor: '+score+'. Tekan Ulangi untuk bermain lagi.');document.getElementById('gameStart').textContent='Ulangi'}
     function gameAction(a){
       if(!gameRunning)return;
       if(selectedGame==='tetris'){if(a==='left')movePiece(-1,0);if(a==='right')movePiece(1,0);if(a==='down')dropPiece();if(a==='rotate')rotatePiece()}
+      if(selectedGame==='2048')move2048(a);
       if(selectedGame==='flappy'&&a==='jump')flap();
     }
     document.addEventListener('keydown',e=>{
@@ -539,7 +540,9 @@
       if(e.key==='ArrowLeft')gameAction('left');if(e.key==='ArrowRight')gameAction('right');
       if(e.key==='ArrowDown')gameAction('down');if(e.key==='ArrowUp')gameAction(selectedGame==='tetris'?'rotate':'up');if(e.key===' ')gameAction('jump');
     });
-    gameCanvas.addEventListener('pointerdown',e=>{if(selectedGame==='flappy')gameAction('jump');else if(selectedGame==='tictactoe')playTicTacToe(e)});
+    gameCanvas.addEventListener('pointerdown',e=>{if(selectedGame==='flappy')gameAction('jump');if(selectedGame==='2048')swipe2048(e)});
+    gameCanvas.addEventListener('pointerup',e=>finishSwipe2048(e));
+    gameCanvas.addEventListener('pointercancel',()=>{swipeStart=null});
 
     const TETROMINOES=[{s:[[1,1,1,1]],c:'#38bdf8'},{s:[[1,1],[1,1]],c:'#facc15'},{s:[[0,1,0],[1,1,1]],c:'#c084fc'},{s:[[1,0,0],[1,1,1]],c:'#fb923c'},{s:[[0,0,1],[1,1,1]],c:'#60a5fa'},{s:[[1,1,0],[0,1,1]],c:'#4ade80'},{s:[[0,1,1],[1,1,0]],c:'#fb7185'}];
     function initTetris(){gameState={board:Array.from({length:20},()=>Array(10).fill(0)),piece:null};gameMessage('Susun balok dan jangan biarkan papan penuh.');spawnPiece();gameTimer=setInterval(()=>{if(!movePiece(0,1))lockPiece()},650);drawTetris()}
@@ -557,75 +560,77 @@
     function lockPiece(){const p=gameState.piece;p.shape.forEach((row,y)=>row.forEach((v,x)=>{if(v&&p.y+y>=0)gameState.board[p.y+y][p.x+x]=p.color}));let n=0;gameState.board=gameState.board.filter(row=>{if(row.every(Boolean)){n++;return false}return true});while(gameState.board.length<20)gameState.board.unshift(Array(10).fill(0));if(n)scoreSet(score+[0,100,300,500,800][n]);spawnPiece();drawTetris()}
     function drawTetris(){const c=gameCtx;c.fillStyle='#080f1d';c.fillRect(0,0,600,360);const z=17,ox=215,oy=10;c.strokeStyle='#263449';for(let y=0;y<20;y++)for(let x=0;x<10;x++){c.strokeRect(ox+x*z,oy+y*z,z,z);const v=gameState.board[y][x];if(v){c.fillStyle=v;c.fillRect(ox+x*z+1,oy+y*z+1,z-2,z-2)}}const p=gameState.piece;if(p)p.shape.forEach((row,y)=>row.forEach((v,x)=>{if(v){c.fillStyle=p.color;c.fillRect(ox+(p.x+x)*z+1,oy+(p.y+y)*z+1,z-2,z-2)}}))}
 
-    // Tic Tac Toe: pemain X melawan komputer O dengan strategi minimax.
-    function initTicTacToe(){
-      gameState={board:Array(9).fill(''),turn:'X',finished:false};
-      gameMessage('Giliran kamu. Pilih kotak untuk memasang X.');
-      drawTicTacToe();
+
+    // 2048 puzzle with keyboard, on-screen buttons, and touch swipe.
+    function init2048(){
+      gameState={board:Array.from({length:4},()=>Array(4).fill(0)),won:false};
+      spawn2048();spawn2048();gameMessage('Gabungkan angka yang sama. Target: 2048!');draw2048();
     }
-    function drawTicTacToe(){
+    function spawn2048(){
+      const empty=[];
+      for(let y=0;y<4;y++)for(let x=0;x<4;x++)if(!gameState.board[y][x])empty.push([y,x]);
+      if(empty.length){const [y,x]=empty[Math.floor(Math.random()*empty.length)];gameState.board[y][x]=Math.random()<.9?2:4;}
+    }
+    function slide2048(line){
+      const values=line.filter(Boolean),out=[];
+      for(let i=0;i<values.length;i++){
+        if(values[i]===values[i+1]){out.push(values[i]*2);scoreSet(score+values[i]*2);i++;}
+        else out.push(values[i]);
+      }
+      while(out.length<4)out.push(0);return out;
+    }
+    function move2048(direction){
+      if(!gameRunning||selectedGame!=='2048')return;
+      const b=gameState.board.map(row=>row.slice());
+      for(let i=0;i<4;i++){
+        let line=[];
+        if(direction==='left')line=b[i].slice();
+        if(direction==='right')line=b[i].slice().reverse();
+        if(direction==='up')line=b.map(row=>row[i]);
+        if(direction==='down')line=b.map(row=>row[i]).reverse();
+        line=slide2048(line);
+        if(direction==='right'||direction==='down')line.reverse();
+        for(let j=0;j<4;j++){if(direction==='left'||direction==='right')b[i][j]=line[j];else b[j][i]=line[j];}
+      }
+      const changed=b.some((row,y)=>row.some((v,x)=>v!==gameState.board[y][x]));
+      if(!changed)return;
+      gameState.board=b;spawn2048();draw2048();
+      if(!gameState.won&&b.some(row=>row.includes(2048))){gameState.won=true;gameMessage('Hebat! Kamu mencapai 2048. Lanjutkan untuk mengejar skor lebih tinggi!');}
+      if(is2048Over())finishGame('Tidak ada langkah lagi.');
+    }
+    function is2048Over(){
+      const b=gameState.board;
+      for(let y=0;y<4;y++)for(let x=0;x<4;x++){
+        if(!b[y][x])return false;
+        if(x<3&&b[y][x]===b[y][x+1])return false;
+        if(y<3&&b[y][x]===b[y+1][x])return false;
+      }
+      return true;
+    }
+    function draw2048(){
       const c=gameCtx;c.fillStyle='#080f1d';c.fillRect(0,0,600,360);
-      const size=104,ox=144,oy=24,gap=8;
-      for(let i=0;i<9;i++){
-        const x=ox+(i%3)*(size+gap),y=oy+Math.floor(i/3)*(size+gap);
-        c.fillStyle='#17263b';c.fillRect(x,y,size,size);
-        c.strokeStyle='#475569';c.lineWidth=2;c.strokeRect(x,y,size,size);
-        const v=gameState.board[i];
-        if(v){c.fillStyle=v==='X'?'#f59e0b':'#38bdf8';c.font='bold 66px system-ui';c.textAlign='center';c.textBaseline='middle';c.fillText(v,x+size/2,y+size/2+2);}
+      const size=76,gap=9,ox=93,oy=15;
+      const colors={2:'#eee4da',4:'#ede0c8',8:'#f2b179',16:'#f59563',32:'#f67c5f',64:'#f65e3b',128:'#edcf72',256:'#edcc61',512:'#edc850',1024:'#edc53f',2048:'#edc22e'};
+      for(let y=0;y<4;y++)for(let x=0;x<4;x++){
+        const v=gameState.board[y][x],px=ox+x*(size+gap),py=oy+y*(size+gap);
+        c.fillStyle=v?(colors[v]||'#3c3a32'):'#263449';c.beginPath();c.roundRect(px,py,size,size,8);c.fill();
+        if(v){c.fillStyle=v<=4?'#776e65':'#fff';c.font='bold '+(v>=1024?22:v>=128?27:32)+'px system-ui';c.textAlign='center';c.textBaseline='middle';c.fillText(String(v),px+size/2,py+size/2+1);}
       }
       c.textBaseline='alphabetic';
     }
-    function ticWinner(board){
-      const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-      for(const line of wins){const [a,b,c]=line;if(board[a]&&board[a]===board[b]&&board[a]===board[c])return board[a];}
-      return board.every(Boolean)?'draw':null;
-    }
-    function minimax(board,isMax){
-      const result=ticWinner(board);
-      if(result==='O')return 10;if(result==='X')return -10;if(result==='draw')return 0;
-      let best=isMax?-Infinity:Infinity;
-      for(let i=0;i<9;i++)if(!board[i]){
-        board[i]=isMax?'O':'X';const value=minimax(board,!isMax);board[i]='';
-        best=isMax?Math.max(best,value):Math.min(best,value);
-      }
-      return best;
-    }
-    function computerTicMove(){
-      let best=-Infinity,choices=[];
-      for(let i=0;i<9;i++)if(!gameState.board[i]){
-        gameState.board[i]='O';const value=minimax(gameState.board,false);gameState.board[i]='';
-        if(value>best){best=value;choices=[i]}else if(value===best)choices.push(i);
-      }
-      if(choices.length)gameState.board[choices[Math.floor(Math.random()*choices.length)]]='O';
-    }
-    function playTicTacToe(event){
-      if(!gameRunning||gameState.finished||gameState.turn!=='X')return;
+    let swipeStart=null;
+    function swipe2048(event){
+      if(selectedGame!=='2048'||!gameRunning)return;
       const rect=gameCanvas.getBoundingClientRect();
-      const px=(event.clientX-rect.left)*600/rect.width,py=(event.clientY-rect.top)*360/rect.height;
-      const size=104,ox=144,oy=24,gap=8;
-      const col=Math.floor((px-ox)/(size+gap)),row=Math.floor((py-oy)/(size+gap));
-      if(col<0||col>2||row<0||row>2)return;
-      const x=px-(ox+col*(size+gap)),y=py-(oy+row*(size+gap));
-      if(x>size||y>size)return;
-      const index=row*3+col;if(gameState.board[index])return;
-      gameState.board[index]='X';drawTicTacToe();
-      let result=ticWinner(gameState.board);
-      if(result){endTicTacToe(result);return;}
-      gameState.turn='O';gameMessage('Komputer sedang berpikir...');
-      setTimeout(()=>{
-        if(!gameRunning||gameState.finished)return;
-        computerTicMove();drawTicTacToe();
-        result=ticWinner(gameState.board);
-        if(result){endTicTacToe(result);return;}
-        gameState.turn='X';gameMessage('Giliran kamu. Pilih kotak untuk memasang X.');
-      },320);
+      swipeStart={x:(event.clientX-rect.left)*600/rect.width,y:(event.clientY-rect.top)*360/rect.height};
     }
-    function endTicTacToe(result){
-      gameState.finished=true;gameRunning=false;
-      if(result==='X'){scoreSet(1);gameMessage('Kamu menang! Hebat. Tekan Ulangi untuk bermain lagi.');}
-      else if(result==='O'){gameMessage('Komputer menang. Coba lagi!');}
-      else{scoreSet(0);gameMessage('Seri! Tidak ada pemenang.');}
-      document.getElementById('gameStart').textContent='Ulangi';
+    function finishSwipe2048(event){
+      if(!swipeStart||selectedGame!=='2048'||!gameRunning){swipeStart=null;return;}
+      const rect=gameCanvas.getBoundingClientRect();
+      const x=(event.clientX-rect.left)*600/rect.width,y=(event.clientY-rect.top)*360/rect.height;
+      const dx=x-swipeStart.x,dy=y-swipeStart.y;swipeStart=null;
+      if(Math.max(Math.abs(dx),Math.abs(dy))<18)return;
+      move2048(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'));
     }
     function initFlappy(){gameState={birdY:175,velocity:0,pipes:[],frame:0};gameMessage('Ketuk layar atau LOMPAT untuk menghindari rintangan.');gameTimer=setInterval(tickFlappy,30);drawFlappy()}
     function flap(){gameState.velocity=-5.8}
