@@ -607,7 +607,7 @@
       const track = document.getElementById('tickerTrack');
       if (!track) return;
       try {
-        const response = await fetch('./assets/running-text.json', { cache: 'no-cache' });
+        const response = await fetch('/api/running-text', { cache: 'no-store' });
         if (!response.ok) return;
         const messages = await response.json();
         if (!Array.isArray(messages) || messages.length === 0) return;
