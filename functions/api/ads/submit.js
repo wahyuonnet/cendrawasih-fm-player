@@ -28,6 +28,7 @@ export async function onRequestPost({ request, env }) {
   }
   if (link && !/^https:\/\//i.test(link)) return Response.json({ error: "Tautan tujuan harus menggunakan https://." }, { status: 400 });
   if (!["horizontal", "square"].includes(format)) return Response.json({ error: "Format iklan tidak valid." }, { status: 400 });
+  if (!["7", "14", "30", "90", "custom"].includes(requestedDuration)) return Response.json({ error: "Pilihan durasi tidak valid." }, { status: 400 });
   const match = image.match(/^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/);
   if (!match || !ALLOWED_TYPES.has(match[1])) return Response.json({ error: "Gunakan gambar JPG, PNG, atau WebP." }, { status: 400 });
   const bytes = Math.floor(match[2].length * 3 / 4);
