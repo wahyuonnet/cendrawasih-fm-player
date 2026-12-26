@@ -318,6 +318,9 @@
     .game-control.primary{background:linear-gradient(135deg,#f59e0b,#d97706);color:#111827;border-color:#f59e0b}
     .game-help{text-align:center;color:var(--muted);font-size:11px;margin-top:10px}
     .secondary-tools{margin-top:18px}.secondary-tools .tabs{margin-bottom:10px}
+    .about-radio{background:rgba(15,23,42,.55);border:1px solid var(--border);border-radius:14px;padding:18px;color:var(--text);line-height:1.7}
+    .about-radio p{margin:0 0 12px}
+    .about-radio .btn-wa{display:inline-flex;margin-top:4px}
     .secondary-label{color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.08em;margin:0 2px 8px}
     @media(max-width:520px){.game-section{padding:14px}.game-choice{font-size:12px;padding:10px 4px}.game-stage{padding:8px}}
 
@@ -398,24 +401,33 @@
     </section>
 
     <div class="secondary-tools">
-      <div class="secondary-label">INFO LAINNYA</div>
+      <div class="secondary-label">RUANG PENDENGAR</div>
       <div class="tabs">
-        <button class="tab-btn" onclick="switchTab('jadwal', this)">Jadwal Siaran 24 Jam</button>
-        <button class="tab-btn" onclick="switchTab('chat', this)">Live Chat Pendengar</button>
+        <button class="tab-btn active" onclick="switchTab('chat', this)">💬 Sapa Pendengar</button>
+        <button class="tab-btn" onclick="switchTab('about', this)">ℹ️ Tentang Radio</button>
       </div>
     </div>
 
-    <section class="panel" id="panel-jadwal">
-      <div class="schedule-header">
-        <h2>Susunan Program Harian (WIB)</h2>
-        <div class="clock" id="liveClock">--:--:-- WIB</div>
+    <section class="panel active" id="panel-chat">
+      <div class="ads-heading">
+        <h2>Ruang Sapa Cendrawasih FM</h2>
+        <p>Saling menyapa, berbagi cerita, dan ngobrol santai bersama pendengar lainnya.</p>
       </div>
-      <div class="schedule-list" id="scheduleList"></div>
-    </section>
-
-    <section class="panel" id="panel-chat">
       <div class="cbox-wrap">
         <iframe src="https://www5.cbox.ws/box/?boxid=970127&boxtag=pAVoIB" allowtransparency="yes" allow="autoplay"></iframe>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-about">
+      <div class="ads-heading">
+        <h2>Lebih Dekat dengan Cendrawasih FM</h2>
+        <p>Teman mendengarkan musik dan menemani aktivitas Anda, kapan pun dan di mana pun.</p>
+      </div>
+      <div class="about-radio">
+        <p><strong>Cendrawasih FM 92.0</strong> hadir dari Dampit, Kabupaten Malang, untuk menemani hari Anda dengan pilihan musik yang beragam.</p>
+        <p>Nikmati siaran melalui radio FM maupun streaming internet. Putar radio, pilih permainan favorit, dan tetap terhubung bersama komunitas pendengar.</p>
+        <p>Punya lagu favorit atau ingin menyapa penyiar? Kirim pesan melalui WhatsApp Cendrawasih FM.</p>
+        <a class="btn-wa" href="https://wa.me/?text=Halo%20Cendrawasih%20FM%2092.0" target="_blank" rel="noopener">Kirim pesan ke Cendrawasih FM</a>
       </div>
     </section>
 
@@ -436,67 +448,12 @@
   </div>
 
   <script>
-    const SCHEDULE = [
-      { start: 0 * 60,  end: 3 * 60,  label: 'Midnight Ballads', range: '00:00 – 02:59' },
-      { start: 3 * 60,  end: 5 * 60,  label: 'Menjemput Fajar',  range: '03:00 – 04:59' },
-      { start: 5 * 60,  end: 7 * 60,  label: 'Remix',            range: '05:00 – 06:59' },
-      { start: 7 * 60,  end: 9 * 60,  label: 'New Hits Pagi',    range: '07:00 – 08:59' },
-      { start: 9 * 60,  end: 11 * 60, label: 'Danosta',          range: '09:00 – 10:59' },
-      { start: 11 * 60, end: 12 * 60, label: 'Tembang Kenangan', range: '11:00 – 11:59' },
-      { start: 12 * 60, end: 13 * 60, label: 'Nostalgia 2000',   range: '12:00 – 12:59' },
-      { start: 13 * 60, end: 15 * 60, label: 'Goyang Siang',     range: '13:00 – 14:59' },
-      { start: 15 * 60, end: 16 * 60, label: 'Laras Sonten',     range: '15:00 – 15:59' },
-      { start: 16 * 60, end: 17 * 60, label: 'Indo Chart',       range: '16:00 – 16:59' },
-      { start: 17 * 60, end: 18 * 60, label: 'Religi',           range: '17:00 – 17:59' },
-      { start: 18 * 60, end: 20 * 60, label: 'Sobat Ambyar',     range: '18:00 – 19:59' },
-      { start: 20 * 60, end: 22 * 60, label: 'Musik Request',    range: '20:00 – 21:59' },
-      { start: 22 * 60, end: 24 * 60, label: 'Pengantar Tidur',  range: '22:00 – 23:59' }
-    ];
-
     function switchTab(name, btn) {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
       btn.classList.add('active');
       document.getElementById('panel-' + name).classList.add('active');
     }
-
-    function getActiveIndex(minutes) {
-      if (minutes < 4 * 60 || minutes >= 21 * 60) return SCHEDULE.length - 1;
-      for (let i = 0; i < SCHEDULE.length - 1; i++) {
-        if (minutes >= SCHEDULE[i].start && minutes < SCHEDULE[i].end) return i;
-      }
-      return 0;
-    }
-
-    function updateSchedule() {
-      const now = new Date();
-      const wib = new Date(now.getTime() + (now.getTimezoneOffset() + 420) * 60000);
-      const hh = String(wib.getHours()).padStart(2, '0');
-      const mm = String(wib.getMinutes()).padStart(2, '0');
-      const ss = String(wib.getSeconds()).padStart(2, '0');
-      document.getElementById('liveClock').textContent = `${hh}:${mm}:${ss} WIB`;
-
-      const mins = wib.getHours() * 60 + wib.getMinutes();
-      const activeIdx = getActiveIndex(mins);
-      const current = SCHEDULE[activeIdx];
-
-      document.getElementById('currentProgramTitle').textContent = current.label;
-      document.getElementById('currentProgramTime').textContent = `${current.range} WIB`;
-
-      document.getElementById('scheduleList').innerHTML = SCHEDULE.map((item, idx) => {
-        const isActive = idx === activeIdx;
-        return `
-          <div class="slot ${isActive ? 'active' : ''}">
-            <div>
-              <div class="slot-time">${item.range} WIB</div>
-              <div class="slot-name">${item.label}</div>
-            </div>
-            ${isActive ? '<span class="slot-badge">ON AIR</span>' : ''}
-          </div>
-        `;
-      }).join('');
-    }
-
 
     // Game Corner: berjalan di browser, terpisah dari pemutar radio.
     const gameCanvas=document.getElementById('gameCanvas'), gameCtx=gameCanvas.getContext('2d');
@@ -644,8 +601,6 @@
     }
 
     // Jalankan jadwal lebih dahulu agar tetap tampil meski fitur lain gagal.
-    updateSchedule();
-    setInterval(updateSchedule, 1000);
     loadAds();
 
     async function loadTicker() {
