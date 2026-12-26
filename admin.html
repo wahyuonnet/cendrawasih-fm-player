@@ -34,3 +34,5 @@ $('password').addEventListener('keydown',e=>{if(e.key==='Enter')$('loginBtn').cl
 $('saveBtn').onclick=async()=>{const status=$('editorStatus');const messages=$('messages').value.split('\n').map(x=>x.trim()).filter(Boolean);status.textContent='Menyimpan...';try{const r=await fetch('/api/running-text',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(messages)});const d=await r.json();if(!r.ok)throw Error(d.error||'Gagal menyimpan');status.textContent='Berhasil disimpan. Running text akan diperbarui.'}catch(e){status.textContent=e.message}};
 $('logoutBtn').onclick=async()=>{await fetch('/api/admin/logout',{method:'POST'});location.reload()};
 </script></body></html>
+
+<!-- Redeploy to activate latest Pages environment secrets -->
