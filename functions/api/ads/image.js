@@ -10,12 +10,16 @@ export async function onRequestGet({ request, env }) {
   if (!encoded) return new Response("Not found", { status: 404 });
   let record = null;
   try { record = adRaw ? JSON.parse(adRaw) : null; } catch {}
-  if (!record || record.status !== "approved") {
-    if (!await isAdmin(request, env) || !submissionRaw) return new Response("Not found", { status: 404 });
+  const admin = await isAdmin(request, env);
+  const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Jakarta" });
+  const publiclyActive = record && record.status === "approved" && record.startDate <= today && record.endDate >= today;
+  if (!publiclyActive && !admin) return new Response("Not found", { status: 404 });
+  if (!record) {
+    if (!admin || !submissionRaw) return new Response("Not found", { status: 404 });
     try { record = JSON.parse(submissionRaw); } catch { return new Response("Not found", { status: 404 }); }
   }
   const binary = atob(encoded);
   const bytes = new Uint8Array(binary.length);
   for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-  return new Response(bytes, { headers: { "Content-Type": record.imageType || "image/jpeg", "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff" } });
+  return new Response(bytes, { headers: { "Content-Type": record.imageType || "image/jpeg", "Cache-Control": admin ? "private, no-store" : "public, max-age=300", "X-Content-Type-Options": "nosniff" } });
 }
