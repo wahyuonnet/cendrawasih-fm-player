@@ -18,6 +18,7 @@ export async function onRequestPost({ request, env }) {
   const description = String(body.description || "").trim();
   const link = String(body.link || "").trim();
   const format = String(body.format || "").trim();
+  const requestedDuration = String(body.requestedDuration || "30");
   const image = String(body.image || "");
   if (!business || !contact || !phone || !title || !description || !format || !image) {
     return Response.json({ error: "Mohon lengkapi semua kolom wajib dan unggah gambar iklan." }, { status: 400 });
@@ -33,7 +34,7 @@ export async function onRequestPost({ request, env }) {
   if (bytes > MAX_IMAGE_BYTES) return Response.json({ error: "Ukuran gambar maksimal 1 MB." }, { status: 400 });
   const id = crypto.randomUUID();
   const now = new Date().toISOString();
-  const record = { id, business, contact, phone, category, title, description, link, format, imageType: match[1], status: "pending", submittedAt: now };
+  const record = { id, business, contact, phone, category, title, description, link, format, requestedDuration, imageType: match[1], status: "pending", submittedAt: now };
   await env.ADS_KV.put("image:" + id, match[2]);
   await env.ADS_KV.put("submission:" + id, JSON.stringify(record));
   await env.ADS_KV.put(rateKey, String(current + 1), { expirationTtl: 3600 });
