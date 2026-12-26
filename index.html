@@ -599,26 +599,18 @@
     async function loadAds() {
       const grid = document.getElementById('adsGrid');
       try {
-        const response = await fetch('./assets/iklan/iklan.json', { cache: 'no-cache' });
-        if (!response.ok) throw new Error('Daftar iklan belum tersedia');
+        const response = await fetch('/api/ads', { cache: 'no-store' });
+        if (!response.ok) throw new Error('Belum dapat memuat iklan');
         const ads = await response.json();
-        if (!Array.isArray(ads) || ads.length === 0) {
-          grid.innerHTML = '<p class="ads-empty">Belum ada iklan yang ditampilkan.</p>';
-          return;
-        }
-        grid.innerHTML = ads.map(ad => {
-          const image = String(ad.image || '');
-          const title = String(ad.title || 'Informasi iklan');
-          const href = String(ad.link || ('./assets/iklan/' + image));
-          if (!/^[-a-zA-Z0-9_./]+$/.test(image) || !/^https?:\/\//i.test(href) && !/^[-a-zA-Z0-9_./]+$/.test(href)) return '';
-          const safeTitle = title.replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-          return '<article class="ad-card"><a href="' + href + '" target="_blank" rel="noopener"><img src="./assets/iklan/' + image + '" alt="' + safeTitle + '" loading="lazy"><h3>' + safeTitle + '</h3></a></article>';
-        }).join('') || '<p class="ads-empty">Belum ada iklan yang ditampilkan.</p>';
-      } catch (error) {
-        grid.innerHTML = '<p class="ads-empty">Space iklan sedang belum tersedia.</p>';
-      }
+        const visible = Array.isArray(ads) ? ads.filter(ad => ad.placement === 'home' || ad.placement === 'both') : [];
+        if (!visible.length) { grid.innerHTML = '<p class="ads-empty">Belum ada iklan yang ditampilkan. <a href="./pasang-iklan.html">Ingin memasang iklan? Ajukan di sini.</a></p>'; return; }
+        const safe = value => String(value || '').split('&').join('&amp;').split('<').join('&lt;').split('>').join('&gt;').split('"').join('&quot;').split("'").join('&#39;');
+        grid.innerHTML = visible.map(ad => {
+          const href = String(ad.link || '').startsWith('https://') ? String(ad.link) : '#space-iklan';
+          return '<article class="ad-card"><a href="' + safe(href) + '" ' + (href.startsWith('https://') ? 'target="_blank" rel="noopener noreferrer"' : '') + '><img src="' + safe(ad.imageUrl) + '" alt="' + safe(ad.title) + '" loading="lazy"><h3>' + safe(ad.title) + '</h3></a><p>' + safe(ad.description) + '</p><small>' + safe(ad.business) + '</small></article>';
+        }).join('');
+      } catch (error) { grid.innerHTML = '<p class="ads-empty">Space iklan sedang belum tersedia. <a href="./pasang-iklan.html">Ajukan pemasangan iklan.</a></p>'; }
     }
-
     // Jalankan jadwal lebih dahulu agar tetap tampil meski fitur lain gagal.
     loadAds();
 
