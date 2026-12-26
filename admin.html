@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin Running Text | Cendrawasih FM</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0f172a;color:#f8fafc;font:15px system-ui,sans-serif;min-height:100vh;display:grid;place-items:center;padding:20px}
+.card{width:min(100%,620px);background:#1e293b;border:1px solid #334155;border-radius:18px;padding:24px;box-shadow:0 20px 60px #0005}
+h1{font-size:22px;margin:0 0 6px}p{color:#cbd5e1;line-height:1.5}.muted{font-size:13px;color:#94a3b8}
+input,textarea{width:100%;border:1px solid #475569;border-radius:10px;padding:12px;background:#0f172a;color:white;font:inherit;margin:8px 0 14px}
+textarea{min-height:230px;resize:vertical;line-height:1.6}button{border:0;border-radius:10px;padding:12px 17px;font-weight:700;cursor:pointer;background:#e7a72b;color:#172033}button.secondary{background:#334155;color:white}
+.actions{display:flex;gap:10px;flex-wrap:wrap}.status{min-height:24px;color:#fbbf24;font-size:14px;margin-top:12px}
+.hidden{display:none}.brand{color:#e7a72b;font-weight:800;letter-spacing:.08em;font-size:12px;margin-bottom:18px}
+</style></head>
+<body><main class="card">
+<div class="brand">CENDRAWASIH FM 92.0</div>
+<section id="login">
+<h1>Login Admin</h1><p>Masuk untuk mengelola pesan running text website radio.</p>
+<label for="password">Password admin</label><input id="password" type="password" autocomplete="current-password" placeholder="Masukkan password">
+<button id="loginBtn">Masuk</button><div class="status" id="loginStatus"></div>
+</section>
+<section id="editor" class="hidden">
+<h1>Kelola Running Text</h1><p class="muted">Satu baris untuk satu pesan. Maksimal 30 pesan, 300 karakter per pesan.</p>
+<label for="messages">Daftar pesan</label><textarea id="messages" spellcheck="false"></textarea>
+<div class="actions"><button id="saveBtn">Simpan perubahan</button><button class="secondary" id="logoutBtn">Keluar</button></div>
+<div class="status" id="editorStatus"></div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+async function loadMessages(){const r=await fetch('/api/running-text',{cache:'no-store'});if(!r.ok)throw Error('Gagal mengambil pesan');const data=await r.json();$('messages').value=data.join('\n')}
+$('loginBtn').onclick=async()=>{const status=$('loginStatus');status.textContent='Memeriksa...';try{const r=await fetch('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:$('password').value})});const d=await r.json();if(!r.ok)throw Error(d.error||'Login gagal');$('login').classList.add('hidden');$('editor').classList.remove('hidden');await loadMessages()}catch(e){status.textContent=e.message}};
+$('password').addEventListener('keydown',e=>{if(e.key==='Enter')$('loginBtn').click()});
+$('saveBtn').onclick=async()=>{const status=$('editorStatus');const messages=$('messages').value.split('\n').map(x=>x.trim()).filter(Boolean);status.textContent='Menyimpan...';try{const r=await fetch('/api/running-text',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(messages)});const d=await r.json();if(!r.ok)throw Error(d.error||'Gagal menyimpan');status.textContent='Berhasil disimpan. Running text akan diperbarui.'}catch(e){status.textContent=e.message}};
+$('logoutBtn').onclick=async()=>{await fetch('/api/admin/logout',{method:'POST'});location.reload()};
+</script></body></html>
